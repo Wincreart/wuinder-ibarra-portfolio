@@ -14,7 +14,6 @@ const sharedContact = {
   name: 'Wuinder Ibarra',
   headline:
     'Digital Marketing & Growth | Marketing Workflow Automation Specialist B2B - B2C | AI Agents & MarTech',
-  location: 'Bucaramanga, Colombia',
   phone: '+57 314 4857412',
   phoneRaw: '573144857412',
   email: 'winder.parra.20@gmail.com',
@@ -51,8 +50,8 @@ export const portfolioContent = {
       roleBottom: 'AI MARTECH',
       proofNumber: '+2.000',
       proofLabel: 'clientes recurrentes/mes gestionados',
-      availability: 'Disponible · Bucaramanga, Colombia / Remoto',
-      workMode: 'Remoto Global · Híbrido',
+      availability: 'Disponible · Modalidad Remota Global',
+      workMode: '100% Remoto Global · B2B & B2C',
       cvPdfPath: '/CV_Wuinder_Ibarra.pdf',
       cvPdfFilename: 'CV_Wuinder_Ibarra.pdf',
       cvButtonLabel: 'Descargar CV',
@@ -389,7 +388,7 @@ export const portfolioContent = {
       },
       {
         q: '¿Cuál es tu disponibilidad y modalidad de trabajo?',
-        a: 'Estoy ubicado en Bucaramanga, Colombia, con disponibilidad para modalidad remota global (LATAM, EE. UU. y Europa) o esquema híbrido. Tengo amplia experiencia liderando equipos distribuidos en Slack, Notion, Asana y Monday.',
+        a: 'Cuento con disponibilidad para trabajar 100% en modalidad remota global (LATAM, EE. UU. y Europa). Tengo amplia experiencia liderando equipos distribuidos con Slack, Notion, Asana y Monday.',
       },
       {
         q: '¿Tienes experiencia construyendo departamentos de Marketing desde cero?',
@@ -446,8 +445,8 @@ export const portfolioContent = {
       roleBottom: 'AI MARTECH',
       proofNumber: '+2,000',
       proofLabel: 'monthly recurring clients managed',
-      availability: 'Available · Bucaramanga, Colombia / Remote',
-      workMode: 'Global Remote · Hybrid',
+      availability: 'Available · Global Remote',
+      workMode: '100% Global Remote · B2B & B2C',
       cvPdfPath: '/CV_Wuinder_Ibarra_EN.pdf',
       cvPdfFilename: 'CV_Wuinder_Ibarra_EN.pdf',
       cvButtonLabel: 'Download CV (EN)',
@@ -784,7 +783,7 @@ export const portfolioContent = {
       },
       {
         q: 'What is your availability and work modality?',
-        a: 'I am based in Bucaramanga, Colombia, available for global remote roles (LATAM, U.S., and Europe) or hybrid setups. I have extensive experience leading distributed teams using Slack, Notion, Asana, and Monday.',
+        a: 'I am available for 100% global remote collaboration across LATAM, the U.S., and Europe. I have extensive experience leading distributed teams using Slack, Notion, Asana, and Monday.',
       },
       {
         q: 'Do you have experience building Marketing departments from scratch?',

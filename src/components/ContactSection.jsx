@@ -8,7 +8,7 @@ export default function ContactSection({ profile, nav, section, onCopy, copiedKe
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
             <p className="font-mono-data text-[12.5px] font-medium uppercase tracking-wider text-[#2b2d28]">
-              {profile.location} · {profile.workMode}
+              {profile.workMode}
             </p>
             <h2 className="mt-3 text-[clamp(30px,3.8vw,48px)] font-bold leading-[1.03] tracking-[-0.032em] text-[#151613]">
               {section.ctaTitleMain}{' '}
@@ -131,7 +131,6 @@ export default function ContactSection({ profile, nav, section, onCopy, copiedKe
               {section.footerContactTitle}
             </div>
             <ul className="mt-3 space-y-2 text-[13.5px] text-[#d4d7cd]">
-              <li>{profile.location}</li>
               <li>
                 <a href={`mailto:${profile.email}`} className="hover:text-[#d4f56a]">
                   {profile.email}

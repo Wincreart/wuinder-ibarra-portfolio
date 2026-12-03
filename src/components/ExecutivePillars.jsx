@@ -155,7 +155,7 @@ export default function ExecutivePillars({ lang, profile, section, specialties, 
                     {section.statsCardTitle}
                   </div>
                   <div className="text-xs text-[#989c91]">
-                    {profile.location} · {profile.workMode}
+                    {profile.workMode}
                   </div>
                 </div>
               </div>
