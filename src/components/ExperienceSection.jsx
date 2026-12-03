@@ -1,22 +1,18 @@
 import { useState } from 'react'
 import { ArrowUpRight, X, Check, Briefcase } from 'lucide-react'
-import { experiences } from '../data/profileData'
 
-const filterChips = [
-  { id: 'all', label: 'Todas (7)' },
-  { id: 'agencia', label: 'Agencia & Escala' },
-  { id: 'cero-a-uno', label: 'Construcción 0 → 1' },
-  { id: 'direccion', label: 'Dirección Digital' },
-]
-
-export default function ExperienceSection() {
+export default function ExperienceSection({ section, experiences }) {
   const [filter, setFilter] = useState('all')
-  const [activeExp, setActiveExp] = useState(null)
+  const [activeExpId, setActiveExpId] = useState(null)
 
   const list =
     filter === 'all'
       ? experiences
       : experiences.filter((e) => e.category.includes(filter))
+
+  const activeExp = activeExpId
+    ? experiences.find((e) => e.id === activeExpId) || null
+    : null
 
   return (
     <section
@@ -25,13 +21,13 @@ export default function ExperienceSection() {
     >
       <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <h2 className="max-w-[18ch] text-[clamp(28px,3.2vw,44px)] font-bold leading-[1.04] tracking-[-0.034em] text-[#f3f4ee]">
-          Siete organizaciones.{' '}
-          <span className="heading-grey">Diez años de crecimiento.</span>
+          {section.titleMain}{' '}
+          <span className="heading-grey">{section.titleMuted}</span>
         </h2>
 
         {/* Filter Chips */}
         <div className="flex flex-wrap gap-2">
-          {filterChips.map((chip) => {
+          {section.filters.map((chip) => {
             const active = filter === chip.id
             return (
               <button
@@ -61,7 +57,7 @@ export default function ExperienceSection() {
             <button
               key={exp.id}
               type="button"
-              onClick={() => setActiveExp(exp)}
+              onClick={() => setActiveExpId(exp.id)}
               className={`group flex cursor-pointer flex-col justify-between rounded-[24px] border border-white/10 bg-[#171a15] p-6 text-left transition-all hover:border-[#d4f56a]/45 hover:bg-[#1c2019] sm:p-7 ${spanClass}`}
             >
               <div>
@@ -105,7 +101,7 @@ export default function ExperienceSection() {
           aria-modal="true"
           aria-labelledby="exp-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-          onClick={() => setActiveExp(null)}
+          onClick={() => setActiveExpId(null)}
         >
           <div
             className="max-h-[88dvh] w-full max-w-2xl overflow-y-auto rounded-[28px] border border-[#d4f56a]/30 bg-[#141712] p-6 shadow-2xl sm:p-8"
@@ -132,8 +128,8 @@ export default function ExperienceSection() {
               </div>
               <button
                 type="button"
-                onClick={() => setActiveExp(null)}
-                aria-label="Cerrar detalle"
+                onClick={() => setActiveExpId(null)}
+                aria-label={section.modalCloseAria}
                 className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#1d211a] text-[#f3f4ee] hover:bg-[#d4f56a] hover:text-[#151613]"
               >
                 <X className="h-5 w-5" />
@@ -145,7 +141,7 @@ export default function ExperienceSection() {
             </p>
 
             <h4 className="font-mono-data mt-6 text-[12px] uppercase tracking-wider text-[#989c91]">
-              Responsabilidades y logros
+              {section.modalResponsibilitiesTitle}
             </h4>
             <ul className="mt-3 space-y-3">
               {activeExp.bullets.map((b) => (

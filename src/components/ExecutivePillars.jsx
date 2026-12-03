@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Compass, Layers, Cpu, ShoppingBag } from 'lucide-react'
-import { specialties, statsBand, profile } from '../data/profileData'
 
 const iconMap = {
   growth: Compass,
@@ -9,7 +8,7 @@ const iconMap = {
   ecom: ShoppingBag,
 }
 
-function CountUp({ target, suffix }) {
+function CountUp({ target, suffix, lang }) {
   const [val, setVal] = useState(target)
   const ref = useRef(null)
   const hasRun = useRef(false)
@@ -47,7 +46,8 @@ function CountUp({ target, suffix }) {
     return () => observer.disconnect()
   }, [target])
 
-  const formatted = val >= 1000 ? val.toLocaleString('es-CO') : String(val)
+  const locale = lang === 'en' ? 'en-US' : 'es-CO'
+  const formatted = val >= 1000 ? val.toLocaleString(locale) : String(val)
 
   return (
     <span ref={ref} className="tabular-nums">
@@ -57,7 +57,7 @@ function CountUp({ target, suffix }) {
   )
 }
 
-export default function ExecutivePillars() {
+export default function ExecutivePillars({ lang, profile, section, specialties, statsBand }) {
   return (
     <>
       {/* 4-ROW STICKY-INTRO SPECIALTIES INDEX */}
@@ -69,20 +69,17 @@ export default function ExecutivePillars() {
           {/* Sticky left intro */}
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 className="text-[clamp(28px,3.1vw,44px)] font-bold leading-[1.04] tracking-[-0.034em] text-[#f3f4ee]">
-              Cuatro frentes de impacto.{' '}
-              <span className="heading-grey">
-                Cada uno enfocado en negocio real.
-              </span>
+              {section.titleMain}{' '}
+              <span className="heading-grey">{section.titleMuted}</span>
             </h2>
 
             <p className="mt-5 max-w-[38ch] text-[16px] leading-[1.6] text-[#989c91]">
-              Combino dirección estratégica, gestión de proyectos y automatización con IA para
-              construir áreas de marketing que escalan sin fricción.
+              {section.description}
             </p>
 
             <div className="mt-7">
               <a href="#trayectoria" className="pill-btn pill-ghost">
-                <span>Ver trayectoria</span>
+                <span>{section.cta}</span>
                 <span className="pill-disc">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
@@ -142,20 +139,20 @@ export default function ExecutivePillars() {
 
           <div className="relative grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
             <h2 className="text-[clamp(28px,3.2vw,42px)] font-bold leading-[1.06] tracking-[-0.03em] text-[#f3f4ee]">
-              Resultados respaldados por ejecución real.{' '}
-              <span className="heading-grey">Sin teoría vacía.</span>
+              {section.statsTitleMain}{' '}
+              <span className="heading-grey">{section.statsTitleMuted}</span>
             </h2>
 
             <div className="flex items-center justify-between gap-4 rounded-[20px] border border-white/10 bg-[#10120f] p-4">
               <div className="flex items-center gap-3.5">
                 <img
                   src={profile.photoPath}
-                  alt="Wuinder Ibarra"
+                  alt={profile.name}
                   className="h-12 w-12 rounded-full object-cover object-[50%_18%] ring-2 ring-[#d4f56a]/40"
                 />
                 <div>
                   <div className="text-sm font-bold text-[#f3f4ee]">
-                    Dirección + Tecnología
+                    {section.statsCardTitle}
                   </div>
                   <div className="text-xs text-[#989c91]">
                     {profile.location} · {profile.workMode}
@@ -164,8 +161,9 @@ export default function ExecutivePillars() {
               </div>
               <a
                 href={profile.cvPdfPath}
-                download="CV_Wuinder_Ibarra.pdf"
-                aria-label="Descargar CV PDF"
+                download={profile.cvPdfFilename}
+                aria-label={section.statsCardDownloadAria}
+                title={section.statsCardDownloadAria}
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d4f56a] text-[#151613] transition-transform hover:rotate-45"
               >
                 <ArrowUpRight className="h-4 w-4" />
@@ -177,11 +175,11 @@ export default function ExecutivePillars() {
           <div className="relative mt-12 grid grid-cols-1 divide-y divide-white/10 border-t border-white/10 pt-8 md:grid-cols-3 md:divide-x md:divide-y-0">
             {statsBand.map((stat, idx) => (
               <div
-                key={stat.label}
+                key={stat.target}
                 className={`py-5 md:py-0 ${idx === 0 ? 'md:pr-8' : idx === 1 ? 'md:px-8' : 'md:pl-8'}`}
               >
                 <div className="text-[clamp(42px,4.2vw,60px)] font-bold leading-[0.95] tracking-[-0.045em] text-[#f3f4ee]">
-                  <CountUp target={stat.target} suffix={stat.suffix} />
+                  <CountUp target={stat.target} suffix={stat.suffix} lang={lang} />
                 </div>
                 <p className="mt-3 text-[14.5px] leading-[1.5] text-[#989c91]">
                   {stat.label}

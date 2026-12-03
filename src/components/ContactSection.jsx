@@ -1,7 +1,6 @@
 import { ArrowUpRight, Copy, Check, Download, Linkedin, Mail, Phone, ArrowUp } from 'lucide-react'
-import { profile } from '../data/profileData'
 
-export default function ContactSection({ onCopy, copiedKey }) {
+export default function ContactSection({ profile, nav, section, onCopy, copiedKey }) {
   return (
     <div id="contacto" className="mx-auto max-w-[1140px] px-5 pt-4 pb-6 sm:px-8 sm:pb-10">
       {/* SIGNATURE LIME CTA BAND */}
@@ -12,8 +11,8 @@ export default function ContactSection({ onCopy, copiedKey }) {
               {profile.location} · {profile.workMode}
             </p>
             <h2 className="mt-3 text-[clamp(30px,3.8vw,48px)] font-bold leading-[1.03] tracking-[-0.032em] text-[#151613]">
-              ¿Buscas un líder de Marketing y Growth?{' '}
-              <span className="text-[#4a5425]">Conversemos hoy.</span>
+              {section.ctaTitleMain}{' '}
+              <span className="text-[#4a5425]">{section.ctaTitleMuted}</span>
             </h2>
           </div>
 
@@ -24,7 +23,7 @@ export default function ContactSection({ onCopy, copiedKey }) {
               rel="noreferrer"
               className="pill-btn pill-dark"
             >
-              <span>Escribir por WhatsApp</span>
+              <span>{section.whatsappLabel}</span>
               <span className="pill-disc">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
@@ -32,11 +31,11 @@ export default function ContactSection({ onCopy, copiedKey }) {
 
             <a
               href={profile.cvPdfPath}
-              download="CV_Wuinder_Ibarra.pdf"
+              download={profile.cvPdfFilename}
               className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full border border-[#151613]/25 bg-[#151613]/5 px-5 text-[14px] font-semibold text-[#151613] transition-colors hover:bg-[#151613]/12"
             >
               <Download className="h-4 w-4" />
-              CV PDF
+              {section.cvButtonLabel}
             </a>
           </div>
         </div>
@@ -48,7 +47,7 @@ export default function ContactSection({ onCopy, copiedKey }) {
             onClick={() => onCopy(profile.email, 'email')}
             className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[#151613]/15 bg-[#151613]/6 px-4 py-3.5 text-left transition-colors hover:bg-[#151613]/12"
           >
-            <span className="flex items-center gap-3 min-w-0">
+            <span className="flex min-w-0 items-center gap-3">
               <Mail className="h-4 w-4 shrink-0 text-[#151613]" />
               <span className="truncate text-[14.5px] font-semibold text-[#151613]">
                 {profile.email}
@@ -58,12 +57,12 @@ export default function ContactSection({ onCopy, copiedKey }) {
               {copiedKey === 'email' ? (
                 <>
                   <Check className="h-3.5 w-3.5" />
-                  Copiado
+                  {section.copiedLabel}
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" />
-                  Copiar
+                  {section.copyLabel}
                 </>
               )}
             </span>
@@ -74,7 +73,7 @@ export default function ContactSection({ onCopy, copiedKey }) {
             onClick={() => onCopy(profile.phone, 'phone')}
             className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[#151613]/15 bg-[#151613]/6 px-4 py-3.5 text-left transition-colors hover:bg-[#151613]/12"
           >
-            <span className="flex items-center gap-3 min-w-0">
+            <span className="flex min-w-0 items-center gap-3">
               <Phone className="h-4 w-4 shrink-0 text-[#151613]" />
               <span className="truncate text-[14.5px] font-semibold text-[#151613]">
                 {profile.phone}
@@ -84,12 +83,12 @@ export default function ContactSection({ onCopy, copiedKey }) {
               {copiedKey === 'phone' ? (
                 <>
                   <Check className="h-3.5 w-3.5" />
-                  Copiado
+                  {section.copiedLabel}
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" />
-                  Copiar
+                  {section.copyLabel}
                 </>
               )}
             </span>
@@ -107,27 +106,29 @@ export default function ContactSection({ onCopy, copiedKey }) {
               </span>
               <span className="text-[15px] font-bold text-[#f3f4ee]">{profile.name}</span>
             </div>
-            <p className="mt-3 max-w-[38ch] text-[13.5px] leading-relaxed text-[#989c91]">
-              Digital Marketing &amp; Growth Manager · Project Management · AI Automation &amp;
-              Marketing Technology.
+            <p className="mt-3 max-w-[42ch] text-[13.5px] leading-relaxed text-[#989c91]">
+              {profile.headline}
             </p>
           </div>
 
           <div>
             <div className="font-mono-data text-[11.5px] uppercase tracking-wider text-[#6c7065]">
-              Navegación
+              {section.footerNavTitle}
             </div>
             <ul className="mt-3 space-y-2 text-[13.5px] text-[#d4d7cd]">
-              <li><a href="#perfil" className="hover:text-[#d4f56a]">Inicio</a></li>
-              <li><a href="#especialidades" className="hover:text-[#d4f56a]">Especialidades</a></li>
-              <li><a href="#trayectoria" className="hover:text-[#d4f56a]">Trayectoria</a></li>
-              <li><a href="#stack" className="hover:text-[#d4f56a]">Stack &amp; Educación</a></li>
+              {nav.items.slice(0, 4).map((item) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`} className="hover:text-[#d4f56a]">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <div className="font-mono-data text-[11.5px] uppercase tracking-wider text-[#6c7065]">
-              Contacto
+              {section.footerContactTitle}
             </div>
             <ul className="mt-3 space-y-2 text-[13.5px] text-[#d4d7cd]">
               <li>{profile.location}</li>
@@ -152,12 +153,14 @@ export default function ContactSection({ onCopy, copiedKey }) {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[12.5px] text-[#6c7065]">
-          <span>© {new Date().getFullYear()} {profile.name}. Todos los derechos reservados.</span>
+          <span>
+            © {new Date().getFullYear()} {profile.name}. {section.footerRights}
+          </span>
           <a
             href="#perfil"
             className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-3.5 py-1.5 text-[12px] font-medium text-[#d4d7cd] hover:border-[#d4f56a] hover:text-[#d4f56a]"
           >
-            Volver arriba
+            {section.backToTop}
             <ArrowUp className="h-3.5 w-3.5" />
           </a>
         </div>

@@ -1,5 +1,5 @@
-import { ArrowUpRight, Copy, Check, Linkedin, Download } from 'lucide-react'
-import { profile, marqueeCompanies } from '../data/profileData'
+import { Copy, Check, Linkedin, Download } from 'lucide-react'
+import { marqueeCompanies } from '../data/profileData'
 
 function MarqueeGlyph({ index }) {
   const shapes = [
@@ -15,12 +15,12 @@ function MarqueeGlyph({ index }) {
   )
 }
 
-export default function HeroBento({ onCopyEmail, copiedEmail }) {
+export default function HeroBento({ profile, onCopyEmail, copiedEmail }) {
   return (
     <section id="perfil" className="mx-auto max-w-[1140px] px-5 pt-10 pb-6 sm:px-8 sm:pt-14">
       {/* Signature 3-Column Hero: 1fr 1.15fr 0.95fr */}
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.15fr_0.95fr] lg:gap-8">
-        {/* LEFT COLUMN: Greeting, 2-line uppercase name, 2-line offer, 1 lime pill */}
+        {/* LEFT COLUMN: Greeting, 2-line uppercase name, positioning offer, 1 lime pill */}
         <div className="space-y-5">
           <p className="text-[17px] font-medium text-[#989c91]">{profile.greeting}</p>
 
@@ -29,17 +29,17 @@ export default function HeroBento({ onCopyEmail, copiedEmail }) {
             <span className="block">{profile.lastName}</span>
           </h1>
 
-          <p className="max-w-[30ch] text-[16px] leading-[1.6] text-[#989c91]">
+          <p className="max-w-[34ch] text-[15.5px] leading-[1.6] text-[#989c91]">
             {profile.offer}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
               href={profile.cvPdfPath}
-              download="CV_Wuinder_Ibarra.pdf"
+              download={profile.cvPdfFilename}
               className="pill-btn pill-lime"
             >
-              <span>Descargar CV</span>
+              <span>{profile.cvButtonLabel}</span>
               <span className="pill-disc">
                 <Download className="h-4 w-4" />
               </span>
@@ -52,7 +52,7 @@ export default function HeroBento({ onCopyEmail, copiedEmail }) {
           <div className="relative overflow-hidden rounded-[18px] bg-[#0e100d]">
             <img
               src={profile.photoPath}
-              alt="Retrato de Wuinder Ibarra"
+              alt={profile.portraitAlt}
               className="aspect-[4/5] w-full object-cover object-[50%_18%]"
             />
 
@@ -61,8 +61,8 @@ export default function HeroBento({ onCopyEmail, copiedEmail }) {
               <button
                 type="button"
                 onClick={onCopyEmail}
-                title="Copiar correo electrónico"
-                aria-label="Copiar correo electrónico"
+                title={profile.copyEmailLabel}
+                aria-label={profile.copyEmailLabel}
                 className="flex h-[42px] w-[42px] cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#10120f]/90 text-[#f3f4ee] shadow-lg backdrop-blur-md transition-all hover:border-[#d4f56a] hover:bg-[#d4f56a] hover:text-[#151613]"
               >
                 {copiedEmail ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -72,8 +72,8 @@ export default function HeroBento({ onCopyEmail, copiedEmail }) {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                title="Ver LinkedIn"
-                aria-label="Abrir perfil de LinkedIn"
+                title={profile.linkedinLabel}
+                aria-label={profile.linkedinLabel}
                 className="flex h-[42px] w-[42px] cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#10120f]/90 text-[#f3f4ee] shadow-lg backdrop-blur-md transition-all hover:border-[#d4f56a] hover:bg-[#d4f56a] hover:text-[#151613]"
               >
                 <Linkedin className="h-4 w-4" />
@@ -122,7 +122,7 @@ export default function HeroBento({ onCopyEmail, copiedEmail }) {
       <div className="mt-14 border-t border-white/10 pt-7 sm:mt-16">
         <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[240px_1fr]">
           <p className="text-[13px] leading-snug text-[#989c91]">
-            Empresas donde he liderado Marketing, Ventas y Crecimiento
+            {profile.marqueeLabel}
           </p>
 
           <div className="marquee-mask overflow-hidden">

@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Plus } from 'lucide-react'
-import { faqs } from '../data/profileData'
 
-export default function EducationAndSoftSkills() {
+export default function EducationAndSoftSkills({ section, faqs }) {
   const [openIdx, setOpenIdx] = useState(0)
 
   return (
@@ -14,14 +13,11 @@ export default function EducationAndSoftSkills() {
         {/* Left Sticky Intro */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 className="text-[clamp(28px,3.1vw,44px)] font-bold leading-[1.04] tracking-[-0.034em] text-[#f3f4ee]">
-            Preguntas frecuentes.{' '}
-            <span className="heading-grey">
-              Respuestas directas para reclutadores y fundadores.
-            </span>
+            {section.titleMain}{' '}
+            <span className="heading-grey">{section.titleMuted}</span>
           </h2>
           <p className="mt-4 max-w-[36ch] text-[15.5px] leading-[1.6] text-[#989c91]">
-            Todo lo clave sobre mi experiencia, disponibilidad y forma de liderar áreas de
-            crecimiento.
+            {section.description}
           </p>
         </div>
 
@@ -30,7 +26,7 @@ export default function EducationAndSoftSkills() {
           {faqs.map((item, idx) => {
             const isOpen = openIdx === idx
             return (
-              <div key={item.q} className="py-5">
+              <div key={idx} className="py-5">
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? -1 : idx)}

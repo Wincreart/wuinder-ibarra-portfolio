@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Check, GraduationCap } from 'lucide-react'
-import { techStack, education, complementaryCourses } from '../data/profileData'
 
-export default function SkillsBento() {
+export default function SkillsBento({ section, techStack, education, complementaryCourses }) {
   const [courseTab, setCourseTab] = useState(complementaryCourses[0].id)
   const activeTrack =
     complementaryCourses.find((c) => c.id === courseTab) || complementaryCourses[0]
@@ -14,8 +13,8 @@ export default function SkillsBento() {
     >
       <div className="mb-12">
         <h2 className="max-w-[22ch] text-[clamp(28px,3.2vw,44px)] font-bold leading-[1.04] tracking-[-0.034em] text-[#f3f4ee]">
-          Stack MarTech y formación continua.{' '}
-          <span className="heading-grey">Herramientas que domino en producción.</span>
+          {section.titleMain}{' '}
+          <span className="heading-grey">{section.titleMuted}</span>
         </h2>
       </div>
 
@@ -77,8 +76,8 @@ export default function SkillsBento() {
 
         <div className="rounded-[24px] border border-white/10 bg-[#171a15] p-6 sm:p-7 lg:col-span-7">
           <h3 className="text-[19px] font-bold text-[#f3f4ee]">
-            Formación complementaria{' '}
-            <span className="heading-grey">(19 cursos)</span>
+            {section.coursesHeading}{' '}
+            <span className="heading-grey">{section.coursesCount}</span>
           </h3>
 
           <div className="mt-4 flex flex-wrap gap-2">
