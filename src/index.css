@@ -189,6 +189,14 @@
 
 .modal-enter {
   animation: modalFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.modal-enter button,
+.drawer-enter button {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 @keyframes drawerSlideIn {
@@ -204,6 +212,8 @@
 
 .drawer-enter {
   animation: drawerSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 /* Subtle glass panel style */

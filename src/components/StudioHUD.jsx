@@ -93,7 +93,7 @@ export default function StudioHUD({
 
       {/* DISCREET ARCHITECTURAL PAGE NUMBER & ROOM TITLE */}
       <div className="mx-auto mt-2.5 max-w-[1440px] sm:mt-3">
-        <div className="inline-flex max-w-[88vw] flex-col rounded-2xl border border-white/10 bg-[#0b0d0a]/62 px-3 py-1.5 backdrop-blur-md sm:max-w-md sm:px-4 sm:py-2.5">
+        <div className="pointer-events-auto inline-flex max-w-[88vw] cursor-text select-text flex-col rounded-2xl border border-white/10 bg-[#0b0d0a]/62 px-3 py-1.5 backdrop-blur-md sm:max-w-md sm:px-4 sm:py-2.5">
           <div className="flex items-center gap-2">
             <span className="font-mono-data text-[10.5px] font-semibold text-[#d4f56a] sm:text-[11px]">
               {activeRoom.num} / {hud.totalPages}

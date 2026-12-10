@@ -148,7 +148,7 @@ export const studioContent = {
         name: 'Lobby',
         shortName: 'Lobby',
         tagline:
-          'Sala de entrada a la residencia. Sube la escalera hacia el Build Studio o descubre el proyecto Red B.',
+          'Sala de entrada a la residencia. Sube la escalera hacia el Build Studio o descubre el proyecto RED B.',
         hotspots: [
           {
             id: 'lobby-home',
@@ -178,7 +178,7 @@ export const studioContent = {
             y: 65.5,
             mobileX: 49.8,
             mobileY: 64.2,
-            label: 'Red B',
+            label: 'RED B',
             action: 'modal',
             modalType: 'redb',
           },
@@ -899,7 +899,7 @@ export const studioContent = {
         name: 'Lobby',
         shortName: 'Lobby',
         tagline:
-          'Welcome to the residence. Head up the stairs to the Build Studio or preview project Red B.',
+          'Welcome to the residence. Head up the stairs to the Build Studio or preview project RED B.',
         hotspots: [
           {
             id: 'lobby-home',
@@ -929,7 +929,7 @@ export const studioContent = {
             y: 65.5,
             mobileX: 49.8,
             mobileY: 64.2,
-            label: 'Red B',
+            label: 'RED B',
             action: 'modal',
             modalType: 'redb',
           },
