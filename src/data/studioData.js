@@ -25,7 +25,7 @@ export const roomImages = {
   ailab: '/rooms/02_ailab.jpg?v=orig1',
   build: '/rooms/03_build.jpg?v=orig1',
   pina: '/rooms/04_pina.jpg?v=orig1',
-  warroom: '/rooms/05_warroom.jpg?v=hq',
+  warroom: '/rooms/05_warroom.jpg?v=orig1',
   bedroom: '/rooms/06_bedroom.png?v=hq',
 }
 
@@ -35,6 +35,7 @@ export const roomMobileImages = {
   ailab: '/rooms/02_ailab_mobile.jpg?v=orig1',
   build: '/rooms/03_build_mobile.jpg?v=orig1',
   pina: '/rooms/04_pina_mobile.jpg?v=orig1',
+  warroom: '/rooms/05_warroom_mobile.jpg?v=orig1',
 }
 
 // Per-room focal anchor (%) so ultra-tall phones or ultra-wide monitors NEVER clip interactive hotspots
@@ -44,6 +45,7 @@ export const roomFocalPoints = {
   ailab: { desktopX: 50, desktopY: 52, mobileX: 50, mobileY: 50 },
   build: { desktopX: 48, desktopY: 52, mobileX: 47, mobileY: 50 },
   pina: { desktopX: 46, desktopY: 50, mobileX: 22, mobileY: 50 },
+  warroom: { desktopX: 50, desktopY: 48, mobileX: 47, mobileY: 50 },
 }
 
 export const studioContent = {
@@ -333,16 +335,20 @@ export const studioContent = {
         hotspots: [
           {
             id: 'war-authority',
-            x: 10.2,
-            y: 47.5,
+            x: 11.2,
+            y: 44.5,
+            mobileX: 11.8,
+            mobileY: 49.5,
             label: 'Trayectoria',
             action: 'modal',
             modalType: 'authority',
           },
           {
             id: 'war-next-suite',
-            x: 22.8,
-            y: 52,
+            x: 27.1,
+            y: 52.5,
+            mobileX: 26.8,
+            mobileY: 53.5,
             label: 'Suite',
             action: 'navigate',
             targetRoom: 'bedroom',
@@ -350,16 +356,20 @@ export const studioContent = {
           },
           {
             id: 'war-metrics',
-            x: 50,
-            y: 47,
+            x: 50.0,
+            y: 43.0,
+            mobileX: 50.0,
+            mobileY: 50.0,
             label: 'Resultados',
             action: 'modal',
             modalType: 'metrics',
           },
           {
             id: 'war-contact',
-            x: 75.5,
-            y: 56,
+            x: 81.2,
+            y: 49.5,
+            mobileX: 82.0,
+            mobileY: 52.5,
             label: 'Contacto',
             action: 'modal',
             modalType: 'contact',
@@ -1070,16 +1080,20 @@ export const studioContent = {
         hotspots: [
           {
             id: 'war-authority',
-            x: 10.2,
-            y: 47.5,
+            x: 11.2,
+            y: 44.5,
+            mobileX: 11.8,
+            mobileY: 49.5,
             label: 'Authority',
             action: 'modal',
             modalType: 'authority',
           },
           {
             id: 'war-next-suite',
-            x: 22.8,
-            y: 52,
+            x: 27.1,
+            y: 52.5,
+            mobileX: 26.8,
+            mobileY: 53.5,
             label: 'Suite',
             action: 'navigate',
             targetRoom: 'bedroom',
@@ -1087,16 +1101,20 @@ export const studioContent = {
           },
           {
             id: 'war-metrics',
-            x: 50,
-            y: 47,
+            x: 50.0,
+            y: 43.0,
+            mobileX: 50.0,
+            mobileY: 50.0,
             label: 'Metrics',
             action: 'modal',
             modalType: 'metrics',
           },
           {
             id: 'war-contact',
-            x: 75.5,
-            y: 56,
+            x: 81.2,
+            y: 49.5,
+            mobileX: 82.0,
+            mobileY: 52.5,
             label: 'Contact',
             action: 'modal',
             modalType: 'contact',
