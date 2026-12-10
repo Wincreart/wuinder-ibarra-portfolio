@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, ExternalLink } from 'lucide-react'
 import {
   roomFocalPoints,
@@ -7,17 +7,44 @@ import {
   roomOrder,
 } from '../data/studioData'
 
-function HotspotMarker({ spot, onTrigger, useMobileCoords = false }) {
+function computeSafeBounds(vw, vh, aspectRatio, focalX, focalY) {
+  if (!vw || !vh) {
+    return { minX: 4, maxX: 96, minY: 6, maxY: 94 }
+  }
+  const cw = Math.max(vw, vh * aspectRatio)
+  const ch = Math.max(vh, vw / aspectRatio)
+  const canvasLeft = (focalX / 100) * (vw - cw)
+  const canvasTop = (focalY / 100) * (vh - ch)
+  const padX = 26
+  const padY = 26
+
+  return {
+    minX: ((padX - canvasLeft) / cw) * 100,
+    maxX: ((vw - padX - canvasLeft) / cw) * 100,
+    minY: ((padY - canvasTop) / ch) * 100,
+    maxY: ((vh - padY - canvasTop) / ch) * 100,
+  }
+}
+
+function clamp(val, min, max) {
+  if (min > max) return val
+  return Math.min(max, Math.max(min, val))
+}
+
+function HotspotMarker({ spot, onTrigger, useMobileCoords = false, safeBounds }) {
   const isPortal = Boolean(spot.portal)
   const isExternal = spot.action === 'external'
-  const posX = useMobileCoords && spot.mobileX != null ? spot.mobileX : spot.x
-  const posY = useMobileCoords && spot.mobileY != null ? spot.mobileY : spot.y
+  const rawX = useMobileCoords && spot.mobileX != null ? spot.mobileX : spot.x
+  const rawY = useMobileCoords && spot.mobileY != null ? spot.mobileY : spot.y
+
+  const posX = safeBounds ? clamp(rawX, safeBounds.minX, safeBounds.maxX) : rawX
+  const posY = safeBounds ? clamp(rawY, safeBounds.minY, safeBounds.maxY) : rawY
 
   // Smart horizontal alignment so hover labels near left/right edges never clip
   const labelPositionClass =
-    posX < 20
+    posX < 24
       ? 'left-0 translate-x-0'
-      : posX > 80
+      : posX > 76
         ? 'right-0 translate-x-0'
         : 'left-1/2 -translate-x-1/2'
 
@@ -64,27 +91,33 @@ function HotspotMarker({ spot, onTrigger, useMobileCoords = false }) {
   )
 }
 
-function useIsPortrait() {
-  const [isPortrait, setIsPortrait] = useState(() =>
+function useViewportSize() {
+  const [size, setSize] = useState(() =>
     typeof window !== 'undefined'
-      ? window.matchMedia('(max-aspect-ratio: 1/1)').matches
-      : false,
+      ? { vw: window.innerWidth, vh: window.innerHeight }
+      : { vw: 1440, vh: 810 },
   )
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-aspect-ratio: 1/1)')
-    const onChange = (e) => setIsPortrait(e.matches)
-    setIsPortrait(mq.matches)
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
+    const update = () => {
+      setSize({ vw: window.innerWidth, vh: window.innerHeight })
+    }
+    update()
+    window.addEventListener('resize', update, { passive: true })
+    window.addEventListener('orientationchange', update, { passive: true })
+    return () => {
+      window.removeEventListener('resize', update)
+      window.removeEventListener('orientationchange', update)
+    }
   }, [])
 
-  return isPortrait
+  return size
 }
 
 export default function RoomStage({ room, onTriggerHotspot }) {
   const mobileScrollerRef = useRef(null)
-  const isPortrait = useIsPortrait()
+  const { vw, vh } = useViewportSize()
+  const isPortrait = vw <= vh
 
   const desktopImageSrc = roomImages[room.id]
   const mobilePortraitSrc = roomMobileImages[room.id] || null
@@ -95,6 +128,16 @@ export default function RoomStage({ room, onTriggerHotspot }) {
     mobileX: 50,
     mobileY: 50,
   }
+
+  // Guarantees NO hotspot can ever get clipped off-screen on ultra-tall phones or ultra-wide monitors
+  const desktopSafeBounds = useMemo(
+    () => computeSafeBounds(vw, vh, 16 / 9, focal.desktopX, focal.desktopY),
+    [vw, vh, focal.desktopX, focal.desktopY],
+  )
+  const mobileSafeBounds = useMemo(
+    () => computeSafeBounds(vw, vh, 9 / 16, focal.mobileX, focal.mobileY),
+    [vw, vh, focal.mobileX, focal.mobileY],
+  )
 
   // Viewport-aware idle preloading: ONLY preloads the orientation actually in use
   useEffect(() => {
@@ -158,6 +201,7 @@ export default function RoomStage({ room, onTriggerHotspot }) {
                 key={spot.id}
                 spot={spot}
                 onTrigger={onTriggerHotspot}
+                safeBounds={desktopSafeBounds}
               />
             ))}
           </div>
@@ -186,6 +230,7 @@ export default function RoomStage({ room, onTriggerHotspot }) {
                 spot={spot}
                 onTrigger={onTriggerHotspot}
                 useMobileCoords
+                safeBounds={mobileSafeBounds}
               />
             ))}
           </div>

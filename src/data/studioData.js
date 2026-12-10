@@ -22,7 +22,7 @@ export const roomOrder = [
 export const roomImages = {
   residence: '/rooms/00_residence.jpg?v=orig1',
   lobby: '/rooms/01_lobby.jpg?v=orig1',
-  ailab: '/rooms/02_ailab.jpg?v=hq',
+  ailab: '/rooms/02_ailab.jpg?v=orig1',
   build: '/rooms/03_build.jpg?v=hq',
   pina: '/rooms/04_pina.jpg?v=hq',
   warroom: '/rooms/05_warroom.jpg?v=hq',
@@ -32,12 +32,14 @@ export const roomImages = {
 export const roomMobileImages = {
   residence: '/rooms/00_residence_mobile.jpg?v=orig1',
   lobby: '/rooms/01_lobby_mobile.jpg?v=orig1',
+  ailab: '/rooms/02_ailab_mobile.jpg?v=orig1',
 }
 
 // Per-room focal anchor (%) so ultra-tall phones or ultra-wide monitors NEVER clip interactive hotspots
 export const roomFocalPoints = {
   residence: { desktopX: 50, desktopY: 54, mobileX: 48, mobileY: 50 },
   lobby: { desktopX: 50, desktopY: 50, mobileX: 0, mobileY: 50 },
+  ailab: { desktopX: 50, desktopY: 52, mobileX: 50, mobileY: 50 },
 }
 
 export const studioContent = {
@@ -184,8 +186,10 @@ export const studioContent = {
         hotspots: [
           {
             id: 'ai-workflows',
-            x: 17.5,
-            y: 55.5,
+            x: 18.0,
+            y: 59.2,
+            mobileX: 11.5,
+            mobileY: 57.0,
             label: 'Workflows',
             action: 'modal',
             modalType: 'workflows',
@@ -193,7 +197,9 @@ export const studioContent = {
           {
             id: 'ai-next-build',
             x: 38.5,
-            y: 51,
+            y: 54.0,
+            mobileX: 33.2,
+            mobileY: 54.0,
             label: 'Build Studio',
             action: 'navigate',
             targetRoom: 'build',
@@ -201,16 +207,20 @@ export const studioContent = {
           },
           {
             id: 'ai-agents',
-            x: 56.5,
-            y: 48,
+            x: 50.0,
+            y: 49.5,
+            mobileX: 50.0,
+            mobileY: 51.5,
             label: 'Agentes',
             action: 'modal',
             modalType: 'agent-sim',
           },
           {
             id: 'ai-architect',
-            x: 79.8,
-            y: 64,
+            x: 84.0,
+            y: 60.5,
+            mobileX: 91.2,
+            mobileY: 59.8,
             label: 'Crear',
             action: 'modal',
             modalType: 'architect',
@@ -899,8 +909,10 @@ export const studioContent = {
         hotspots: [
           {
             id: 'ai-workflows',
-            x: 17.5,
-            y: 55.5,
+            x: 18.0,
+            y: 59.2,
+            mobileX: 11.5,
+            mobileY: 57.0,
             label: 'Workflows',
             action: 'modal',
             modalType: 'workflows',
@@ -908,7 +920,9 @@ export const studioContent = {
           {
             id: 'ai-next-build',
             x: 38.5,
-            y: 51,
+            y: 54.0,
+            mobileX: 33.2,
+            mobileY: 54.0,
             label: 'Build Studio',
             action: 'navigate',
             targetRoom: 'build',
@@ -916,16 +930,20 @@ export const studioContent = {
           },
           {
             id: 'ai-agents',
-            x: 56.5,
-            y: 48,
+            x: 50.0,
+            y: 49.5,
+            mobileX: 50.0,
+            mobileY: 51.5,
             label: 'Agents',
             action: 'modal',
             modalType: 'agent-sim',
           },
           {
             id: 'ai-architect',
-            x: 79.8,
-            y: 64,
+            x: 84.0,
+            y: 60.5,
+            mobileX: 91.2,
+            mobileY: 59.8,
             label: 'Create',
             action: 'modal',
             modalType: 'architect',
