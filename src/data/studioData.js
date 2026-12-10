@@ -12,8 +12,8 @@ export const brandContact = {
 export const roomOrder = [
   'residence',
   'lobby',
-  'ailab',
   'build',
+  'ailab',
   'pina',
   'warroom',
   'bedroom',
@@ -22,8 +22,8 @@ export const roomOrder = [
 export const roomImages = {
   residence: '/rooms/00_residence.webp?v=4k',
   lobby: '/rooms/01_lobby.webp?v=4k',
-  ailab: '/rooms/02_ailab.webp?v=4k',
-  build: '/rooms/03_build.webp?v=4k',
+  build: '/rooms/02_build.webp?v=4k',
+  ailab: '/rooms/03_ailab.webp?v=4k',
   pina: '/rooms/04_pina.webp?v=4k',
   warroom: '/rooms/05_warroom.webp?v=4k',
   bedroom: '/rooms/06_bedroom.webp?v=4k',
@@ -32,8 +32,8 @@ export const roomImages = {
 export const roomMobileImages = {
   residence: '/rooms/00_residence_mobile.webp?v=4k',
   lobby: '/rooms/01_lobby_mobile.webp?v=4k',
-  ailab: '/rooms/02_ailab_mobile.webp?v=4k',
-  build: '/rooms/03_build_mobile.webp?v=4k',
+  build: '/rooms/02_build_mobile.webp?v=4k',
+  ailab: '/rooms/03_ailab_mobile.webp?v=4k',
   pina: '/rooms/04_pina_mobile.webp?v=4k',
   warroom: '/rooms/05_warroom_mobile.webp?v=4k',
   bedroom: '/rooms/06_bedroom_mobile.webp?v=4k',
@@ -43,8 +43,8 @@ export const roomMobileImages = {
 export const roomFocalPoints = {
   residence: { desktopX: 50, desktopY: 54, mobileX: 48, mobileY: 50 },
   lobby: { desktopX: 50, desktopY: 50, mobileX: 0, mobileY: 50 },
-  ailab: { desktopX: 50, desktopY: 52, mobileX: 50, mobileY: 50 },
   build: { desktopX: 48, desktopY: 52, mobileX: 47, mobileY: 50 },
+  ailab: { desktopX: 50, desktopY: 52, mobileX: 50, mobileY: 50 },
   pina: { desktopX: 46, desktopY: 50, mobileX: 22, mobileY: 50 },
   warroom: { desktopX: 50, desktopY: 48, mobileX: 47, mobileY: 50 },
   bedroom: { desktopX: 35, desktopY: 52, mobileX: 0, mobileY: 52 },
@@ -148,7 +148,7 @@ export const studioContent = {
         name: 'Lobby',
         shortName: 'Lobby',
         tagline:
-          'Sala de entrada a la residencia. Sube la escalera hacia el AI Lab o descubre el proyecto Red B.',
+          'Sala de entrada a la residencia. Sube la escalera hacia el Build Studio o descubre el proyecto Red B.',
         hotspots: [
           {
             id: 'lobby-home',
@@ -167,9 +167,9 @@ export const studioContent = {
             y: 55.5,
             mobileX: 28.5,
             mobileY: 58.0,
-            label: 'AI Lab',
+            label: 'Build Studio',
             action: 'navigate',
-            targetRoom: 'ailab',
+            targetRoom: 'build',
             portal: true,
           },
           {
@@ -184,74 +184,23 @@ export const studioContent = {
           },
         ],
       },
-      ailab: {
-        id: 'ailab',
-        num: '02',
-        name: 'AI Lab',
-        shortName: 'AI Lab',
-        tagline:
-          'Sistemas agénticos autónomos, automatización B2B/B2C con GoHighLevel & n8n y arquitectura de IA.',
-        hotspots: [
-          {
-            id: 'ai-workflows',
-            x: 18.0,
-            y: 59.2,
-            mobileX: 11.5,
-            mobileY: 57.0,
-            label: 'Workflows',
-            action: 'modal',
-            modalType: 'workflows',
-          },
-          {
-            id: 'ai-next-build',
-            x: 38.5,
-            y: 54.0,
-            mobileX: 33.2,
-            mobileY: 54.0,
-            label: 'Build Studio',
-            action: 'navigate',
-            targetRoom: 'build',
-            portal: true,
-          },
-          {
-            id: 'ai-agents',
-            x: 50.0,
-            y: 49.5,
-            mobileX: 50.0,
-            mobileY: 51.5,
-            label: 'Agentes',
-            action: 'modal',
-            modalType: 'agent-sim',
-          },
-          {
-            id: 'ai-architect',
-            x: 84.0,
-            y: 60.5,
-            mobileX: 91.2,
-            mobileY: 59.8,
-            label: 'Crear',
-            action: 'modal',
-            modalType: 'architect',
-          },
-        ],
-      },
       build: {
         id: 'build',
-        num: '03',
+        num: '02',
         name: 'Build Studio',
         shortName: 'Build Studio',
         tagline:
           'Ingeniería asistida por IA para crear webs inmersivas, apps a medida y software robusto en producción.',
         hotspots: [
           {
-            id: 'build-next-pina',
+            id: 'build-next-ailab',
             x: 14.0,
             y: 36.5,
             mobileX: 14.2,
             mobileY: 42.5,
-            label: 'Piña',
+            label: 'AI Lab',
             action: 'navigate',
-            targetRoom: 'pina',
+            targetRoom: 'ailab',
             portal: true,
           },
           {
@@ -283,6 +232,57 @@ export const studioContent = {
             label: 'Software',
             action: 'modal',
             modalType: 'showcase-software',
+          },
+        ],
+      },
+      ailab: {
+        id: 'ailab',
+        num: '03',
+        name: 'AI Lab',
+        shortName: 'AI Lab',
+        tagline:
+          'Sistemas agénticos autónomos, automatización B2B/B2C con GoHighLevel & n8n y arquitectura de IA.',
+        hotspots: [
+          {
+            id: 'ai-workflows',
+            x: 18.0,
+            y: 59.2,
+            mobileX: 11.5,
+            mobileY: 57.0,
+            label: 'Workflows',
+            action: 'modal',
+            modalType: 'workflows',
+          },
+          {
+            id: 'ai-next-pina',
+            x: 38.5,
+            y: 54.0,
+            mobileX: 33.2,
+            mobileY: 54.0,
+            label: 'Piña',
+            action: 'navigate',
+            targetRoom: 'pina',
+            portal: true,
+          },
+          {
+            id: 'ai-agents',
+            x: 50.0,
+            y: 49.5,
+            mobileX: 50.0,
+            mobileY: 51.5,
+            label: 'Agentes',
+            action: 'modal',
+            modalType: 'agent-sim',
+          },
+          {
+            id: 'ai-architect',
+            x: 84.0,
+            y: 60.5,
+            mobileX: 91.2,
+            mobileY: 59.8,
+            label: 'Crear',
+            action: 'modal',
+            modalType: 'architect',
           },
         ],
       },
@@ -484,7 +484,7 @@ export const studioContent = {
         ctaLabel: 'Hablar de un proyecto',
       },
       agentSim: {
-        eyebrow: '02 · SIMULADOR INTERACTIVO EN VIVO',
+        eyebrow: '03 · SIMULADOR INTERACTIVO EN VIVO',
         title: 'Núcleo de Sistemas Agénticos',
         subtitle:
           'No son simples chatbots: diseño agentes autónomos que razonan, consultan bases de datos, ejecutan APIs y operan tu negocio en tiempo real.',
@@ -537,7 +537,7 @@ export const studioContent = {
         ctaLabel: 'Quiero un Agente así en mi negocio',
       },
       workflows: {
-        eyebrow: '02 · MARKETING WORKFLOW AUTOMATION B2B - B2C',
+        eyebrow: '03 · MARKETING WORKFLOW AUTOMATION B2B - B2C',
         title: 'Arquitectura GoHighLevel, n8n & APIs',
         subtitle:
           'Conecto adquisición, CRM, Inteligencia Artificial y operación interna en ecosistemas sin cuellos de botella. Haz clic en cada nodo para ver el detalle técnico.',
@@ -581,7 +581,7 @@ export const studioContent = {
         ctaLabel: 'Automatizar mi operación',
       },
       architect: {
-        eyebrow: '02 · CONFIGURADOR INTERACTIVO DE PROYECTOS',
+        eyebrow: '03 · CONFIGURADOR INTERACTIVO DE PROYECTOS',
         title: '¿Qué quieres construir con IA?',
         subtitle:
           'Selecciona el tipo de solución que tienes en mente y mira cómo estructuro la arquitectura, el stack y la entrega.',
@@ -641,7 +641,7 @@ export const studioContent = {
       },
       showcases: {
         'showcase-web': {
-          eyebrow: '03 · BUILD STUDIO · WEB ENGINEERING',
+          eyebrow: '02 · BUILD STUDIO · WEB ENGINEERING',
           title: 'Webs Dinámicas & Experiencias Inmersivas',
           subtitle:
             'Construyo experiencias digitales que rompen el molde de las páginas estáticas: narrativas interactivas, velocidad de carga extrema y enfoque en autoridad y conversión.',
@@ -669,7 +669,7 @@ export const studioContent = {
           ctaLabel: 'Quiero una web fuera de serie',
         },
         'showcase-apps': {
-          eyebrow: '03 · BUILD STUDIO · MOBILE & WEB APPS',
+          eyebrow: '02 · BUILD STUDIO · MOBILE & WEB APPS',
           title: 'Apps & Productos Digitales con IA',
           subtitle:
             'Diseño y construyo aplicaciones interactivas, portales de clientes y herramientas SaaS con inteligencia artificial embebida desde el núcleo.',
@@ -697,7 +697,7 @@ export const studioContent = {
           ctaLabel: 'Construyamos tu App',
         },
         'showcase-software': {
-          eyebrow: '03 · BUILD STUDIO · ROBUST SOFTWARE & APIS',
+          eyebrow: '02 · BUILD STUDIO · ROBUST SOFTWARE & APIS',
           title: 'Software Robusto & Integraciones Escalables',
           subtitle:
             'Cuando las herramientas estándar se quedan cortas, construyo el software a medida y los puentes de API que hacen que toda tu empresa opere sincronizada.',
@@ -899,7 +899,7 @@ export const studioContent = {
         name: 'Lobby',
         shortName: 'Lobby',
         tagline:
-          'Welcome to the residence. Head up the stairs to the AI Lab or preview project Red B.',
+          'Welcome to the residence. Head up the stairs to the Build Studio or preview project Red B.',
         hotspots: [
           {
             id: 'lobby-home',
@@ -918,9 +918,9 @@ export const studioContent = {
             y: 55.5,
             mobileX: 28.5,
             mobileY: 58.0,
-            label: 'AI Lab',
+            label: 'Build Studio',
             action: 'navigate',
-            targetRoom: 'ailab',
+            targetRoom: 'build',
             portal: true,
           },
           {
@@ -935,74 +935,23 @@ export const studioContent = {
           },
         ],
       },
-      ailab: {
-        id: 'ailab',
-        num: '02',
-        name: 'AI Lab',
-        shortName: 'AI Lab',
-        tagline:
-          'Autonomous agentic systems, B2B/B2C workflow automation with GoHighLevel & n8n, and AI engineering.',
-        hotspots: [
-          {
-            id: 'ai-workflows',
-            x: 18.0,
-            y: 59.2,
-            mobileX: 11.5,
-            mobileY: 57.0,
-            label: 'Workflows',
-            action: 'modal',
-            modalType: 'workflows',
-          },
-          {
-            id: 'ai-next-build',
-            x: 38.5,
-            y: 54.0,
-            mobileX: 33.2,
-            mobileY: 54.0,
-            label: 'Build Studio',
-            action: 'navigate',
-            targetRoom: 'build',
-            portal: true,
-          },
-          {
-            id: 'ai-agents',
-            x: 50.0,
-            y: 49.5,
-            mobileX: 50.0,
-            mobileY: 51.5,
-            label: 'Agents',
-            action: 'modal',
-            modalType: 'agent-sim',
-          },
-          {
-            id: 'ai-architect',
-            x: 84.0,
-            y: 60.5,
-            mobileX: 91.2,
-            mobileY: 59.8,
-            label: 'Create',
-            action: 'modal',
-            modalType: 'architect',
-          },
-        ],
-      },
       build: {
         id: 'build',
-        num: '03',
+        num: '02',
         name: 'Build Studio',
         shortName: 'Build Studio',
         tagline:
           'AI-powered engineering to craft immersive websites, custom apps, and robust production software.',
         hotspots: [
           {
-            id: 'build-next-pina',
+            id: 'build-next-ailab',
             x: 14.0,
             y: 36.5,
             mobileX: 14.2,
             mobileY: 42.5,
-            label: 'Piña',
+            label: 'AI Lab',
             action: 'navigate',
-            targetRoom: 'pina',
+            targetRoom: 'ailab',
             portal: true,
           },
           {
@@ -1034,6 +983,57 @@ export const studioContent = {
             label: 'Software',
             action: 'modal',
             modalType: 'showcase-software',
+          },
+        ],
+      },
+      ailab: {
+        id: 'ailab',
+        num: '03',
+        name: 'AI Lab',
+        shortName: 'AI Lab',
+        tagline:
+          'Autonomous agentic systems, B2B/B2C workflow automation with GoHighLevel & n8n, and AI engineering.',
+        hotspots: [
+          {
+            id: 'ai-workflows',
+            x: 18.0,
+            y: 59.2,
+            mobileX: 11.5,
+            mobileY: 57.0,
+            label: 'Workflows',
+            action: 'modal',
+            modalType: 'workflows',
+          },
+          {
+            id: 'ai-next-pina',
+            x: 38.5,
+            y: 54.0,
+            mobileX: 33.2,
+            mobileY: 54.0,
+            label: 'Piña',
+            action: 'navigate',
+            targetRoom: 'pina',
+            portal: true,
+          },
+          {
+            id: 'ai-agents',
+            x: 50.0,
+            y: 49.5,
+            mobileX: 50.0,
+            mobileY: 51.5,
+            label: 'Agents',
+            action: 'modal',
+            modalType: 'agent-sim',
+          },
+          {
+            id: 'ai-architect',
+            x: 84.0,
+            y: 60.5,
+            mobileX: 91.2,
+            mobileY: 59.8,
+            label: 'Create',
+            action: 'modal',
+            modalType: 'architect',
           },
         ],
       },
@@ -1235,7 +1235,7 @@ export const studioContent = {
         ctaLabel: 'Discuss a project',
       },
       agentSim: {
-        eyebrow: '02 · LIVE INTERACTIVE SIMULATOR',
+        eyebrow: '03 · LIVE INTERACTIVE SIMULATOR',
         title: 'Agentic Systems Core',
         subtitle:
           'Not basic scripted chatbots—I engineer autonomous agents that reason, query databases, call APIs, and operate business workflows in real time.',
@@ -1288,7 +1288,7 @@ export const studioContent = {
         ctaLabel: 'Build an Agent like this for my business',
       },
       workflows: {
-        eyebrow: '02 · MARKETING WORKFLOW AUTOMATION B2B - B2C',
+        eyebrow: '03 · MARKETING WORKFLOW AUTOMATION B2B - B2C',
         title: 'GoHighLevel, n8n & API Architecture',
         subtitle:
           'I connect acquisition, CRM, Artificial Intelligence, and operations into frictionless ecosystems. Click any node to inspect the architecture.',
@@ -1332,7 +1332,7 @@ export const studioContent = {
         ctaLabel: 'Automate my operation',
       },
       architect: {
-        eyebrow: '02 · INTERACTIVE PROJECT ARCHITECT',
+        eyebrow: '03 · INTERACTIVE PROJECT ARCHITECT',
         title: 'What do you want to build with AI?',
         subtitle:
           'Pick the type of system you have in mind to see how I structure the architecture, tech stack, and deliverables.',
@@ -1392,7 +1392,7 @@ export const studioContent = {
       },
       showcases: {
         'showcase-web': {
-          eyebrow: '03 · BUILD STUDIO · WEB ENGINEERING',
+          eyebrow: '02 · BUILD STUDIO · WEB ENGINEERING',
           title: 'Dynamic & Immersive Websites',
           subtitle:
             'I craft digital experiences that break away from static pages: interactive storytelling, extreme speed, and sharp authority & conversion focus.',
@@ -1420,7 +1420,7 @@ export const studioContent = {
           ctaLabel: 'Build a standout website',
         },
         'showcase-apps': {
-          eyebrow: '03 · BUILD STUDIO · MOBILE & WEB APPS',
+          eyebrow: '02 · BUILD STUDIO · MOBILE & WEB APPS',
           title: 'AI-Powered Apps & Digital Products',
           subtitle:
             'I design and build interactive web apps, client portals, and SaaS tools with artificial intelligence woven into the core experience.',
@@ -1448,7 +1448,7 @@ export const studioContent = {
           ctaLabel: "Let's build your App",
         },
         'showcase-software': {
-          eyebrow: '03 · BUILD STUDIO · ROBUST SOFTWARE & APIS',
+          eyebrow: '02 · BUILD STUDIO · ROBUST SOFTWARE & APIS',
           title: 'Robust Software & Scalable APIs',
           subtitle:
             'When off-the-shelf tools hit their ceiling, I engineer custom software and API bridges that keep your entire operation synchronized.',
