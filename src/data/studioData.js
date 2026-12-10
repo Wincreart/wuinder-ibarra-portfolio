@@ -20,13 +20,17 @@ export const roomOrder = [
 ]
 
 export const roomImages = {
-  residence: '/rooms/00_residence.jpg?v=hq',
+  residence: '/rooms/00_residence.jpg?v=orig1',
   lobby: '/rooms/01_lobby.jpg?v=hq',
   ailab: '/rooms/02_ailab.jpg?v=hq',
   build: '/rooms/03_build.jpg?v=hq',
   pina: '/rooms/04_pina.jpg?v=hq',
   warroom: '/rooms/05_warroom.jpg?v=hq',
   bedroom: '/rooms/06_bedroom.png?v=hq',
+}
+
+export const roomMobileImages = {
+  residence: '/rooms/00_residence_mobile.jpg?v=orig1',
 }
 
 export const studioContent = {
@@ -55,8 +59,10 @@ export const studioContent = {
         hotspots: [
           {
             id: 'res-ailab',
-            x: 19.5,
+            x: 14.0,
             y: 74.5,
+            mobileX: 42.5,
+            mobileY: 70.0,
             label: 'AI Lab',
             action: 'navigate',
             targetRoom: 'ailab',
@@ -64,8 +70,10 @@ export const studioContent = {
           },
           {
             id: 'res-enter',
-            x: 42,
-            y: 66,
+            x: 28.9,
+            y: 70.5,
+            mobileX: 17.5,
+            mobileY: 71.2,
             label: 'Entrar',
             action: 'navigate',
             targetRoom: 'lobby',
@@ -73,8 +81,10 @@ export const studioContent = {
           },
           {
             id: 'res-build',
-            x: 23.5,
-            y: 41.5,
+            x: 28.6,
+            y: 51.0,
+            mobileX: 16.5,
+            mobileY: 54.0,
             label: 'Build Studio',
             action: 'navigate',
             targetRoom: 'build',
@@ -82,8 +92,10 @@ export const studioContent = {
           },
           {
             id: 'res-pina',
-            x: 46.5,
-            y: 28.5,
+            x: 41.5,
+            y: 35.0,
+            mobileX: 39.0,
+            mobileY: 39.2,
             label: 'Piña',
             action: 'navigate',
             targetRoom: 'pina',
@@ -91,8 +103,10 @@ export const studioContent = {
           },
           {
             id: 'res-bedroom',
-            x: 47.5,
-            y: 45,
+            x: 42.5,
+            y: 48.0,
+            mobileX: 40.0,
+            mobileY: 51.2,
             label: 'Suite',
             action: 'navigate',
             targetRoom: 'bedroom',
@@ -100,8 +114,10 @@ export const studioContent = {
           },
           {
             id: 'res-warroom',
-            x: 69,
-            y: 48,
+            x: 61.2,
+            y: 58.2,
+            mobileX: 73.5,
+            mobileY: 60.2,
             label: 'War Room',
             action: 'navigate',
             targetRoom: 'warroom',
@@ -752,8 +768,10 @@ export const studioContent = {
         hotspots: [
           {
             id: 'res-ailab',
-            x: 19.5,
+            x: 14.0,
             y: 74.5,
+            mobileX: 42.5,
+            mobileY: 70.0,
             label: 'AI Lab',
             action: 'navigate',
             targetRoom: 'ailab',
@@ -761,8 +779,10 @@ export const studioContent = {
           },
           {
             id: 'res-enter',
-            x: 42,
-            y: 66,
+            x: 28.9,
+            y: 70.5,
+            mobileX: 17.5,
+            mobileY: 71.2,
             label: 'Enter',
             action: 'navigate',
             targetRoom: 'lobby',
@@ -770,8 +790,10 @@ export const studioContent = {
           },
           {
             id: 'res-build',
-            x: 23.5,
-            y: 41.5,
+            x: 28.6,
+            y: 51.0,
+            mobileX: 16.5,
+            mobileY: 54.0,
             label: 'Build Studio',
             action: 'navigate',
             targetRoom: 'build',
@@ -779,8 +801,10 @@ export const studioContent = {
           },
           {
             id: 'res-pina',
-            x: 46.5,
-            y: 28.5,
+            x: 41.5,
+            y: 35.0,
+            mobileX: 39.0,
+            mobileY: 39.2,
             label: 'Piña',
             action: 'navigate',
             targetRoom: 'pina',
@@ -788,8 +812,10 @@ export const studioContent = {
           },
           {
             id: 'res-bedroom',
-            x: 47.5,
-            y: 45,
+            x: 42.5,
+            y: 48.0,
+            mobileX: 40.0,
+            mobileY: 51.2,
             label: 'Suite',
             action: 'navigate',
             targetRoom: 'bedroom',
@@ -797,8 +823,10 @@ export const studioContent = {
           },
           {
             id: 'res-warroom',
-            x: 69,
-            y: 48,
+            x: 61.2,
+            y: 58.2,
+            mobileX: 73.5,
+            mobileY: 60.2,
             label: 'War Room',
             action: 'navigate',
             targetRoom: 'warroom',

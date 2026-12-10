@@ -53,7 +53,6 @@
 .studio-viewport {
   position: fixed;
   inset: 0;
-  container-type: size;
   background-color: var(--bg-void);
   overflow: hidden;
 }
@@ -65,8 +64,8 @@
   inset: 0;
   z-index: 15;
   background:
-    linear-gradient(to bottom, rgba(8, 10, 7, 0.65) 0%, rgba(8, 10, 7, 0) 20%),
-    radial-gradient(ellipse at center, transparent 66%, rgba(8, 10, 7, 0.34) 100%);
+    linear-gradient(to bottom, rgba(8, 10, 7, 0.58) 0%, rgba(8, 10, 7, 0) 20%),
+    radial-gradient(ellipse at center, transparent 70%, rgba(8, 10, 7, 0.28) 100%);
 }
 
 /* Mobile horizontal pan scroller: hides native scrollbar for clean immersion */
@@ -78,20 +77,29 @@
   display: none;
 }
 
-/* Exact 16:9 spatial canvas so hotspots stay mathematically locked to 3D objects */
+/* Exact aspect-locked 16:9 desktop stage — ZERO cropping, always touches full width or height */
 .room-canvas-desktop {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: max(106cqw, calc(106cqh * 16 / 9));
-  height: max(106cqh, calc(106cqw * 9 / 16));
-  will-change: transform;
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+  flex-shrink: 0;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.68);
 }
 
+/* Dedicated 9:16 portrait mobile stage — ZERO cropping, zero horizontal scroll */
+.room-canvas-mobile-portrait {
+  position: relative;
+  width: min(100vw, calc(100dvh * 9 / 16));
+  height: min(100dvh, calc(100vw * 16 / 9));
+  flex-shrink: 0;
+  box-shadow: 0 0 64px rgba(0, 0, 0, 0.62);
+}
+
+/* Temporary fallback horizontal-pan canvas for rooms without a dedicated portrait asset yet */
 .room-canvas-mobile {
   position: relative;
-  height: 100cqh;
-  width: max(100cqw, calc(100cqh * 16 / 9));
+  height: 100dvh;
+  width: max(100vw, calc(100dvh * 16 / 9));
   flex-shrink: 0;
 }
 
