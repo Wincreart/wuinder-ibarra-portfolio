@@ -1,34 +1,91 @@
-import { useEffect, useState } from 'react'
-import Navbar from './components/Navbar'
-import HeroBento from './components/HeroBento'
-import ExecutivePillars from './components/ExecutivePillars'
-import ExperienceSection from './components/ExperienceSection'
-import SkillsBento from './components/SkillsBento'
-import EducationAndSoftSkills from './components/EducationAndSoftSkills'
-import ContactSection from './components/ContactSection'
-import { portfolioContent } from './data/profileData'
+import { useCallback, useEffect, useState } from 'react'
+import RoomStage from './components/RoomStage'
+import StudioHUD from './components/StudioHUD'
+import HotspotModal from './components/HotspotModal'
+import QuickIndexDrawer from './components/QuickIndexDrawer'
+import { roomOrder, studioContent } from './data/studioData'
+
+function getInitialRoom() {
+  try {
+    const hash = window.location.hash.replace('#', '').toLowerCase()
+    if (roomOrder.includes(hash)) return hash
+  } catch {
+    // ignore
+  }
+  return 'lobby'
+}
 
 export default function App() {
   const [lang, setLang] = useState(() => {
     try {
-      return localStorage.getItem('portfolio_lang') === 'en' ? 'en' : 'es'
+      return localStorage.getItem('studio_lang') === 'en' ? 'en' : 'es'
     } catch {
       return 'es'
     }
   })
+  const [currentRoomId, setCurrentRoomId] = useState(getInitialRoom)
+  const [activeModal, setActiveModal] = useState(null)
+  const [indexOpen, setIndexOpen] = useState(false)
   const [copiedKey, setCopiedKey] = useState(null)
 
-  const content = portfolioContent[lang]
+  const content = studioContent[lang]
+  const currentRoom = content.rooms[currentRoomId]
 
   useEffect(() => {
     document.documentElement.lang = lang
     document.title = content.metaTitle
     try {
-      localStorage.setItem('portfolio_lang', lang)
+      localStorage.setItem('studio_lang', lang)
     } catch {
-      // ignore storage restrictions
+      // ignore
     }
   }, [lang, content.metaTitle])
+
+  const selectRoom = useCallback((roomId) => {
+    if (!roomOrder.includes(roomId)) return
+    setCurrentRoomId(roomId)
+    try {
+      window.history.replaceState(null, '', `#${roomId}`)
+    } catch {
+      // ignore
+    }
+  }, [])
+
+  const prevRoom = useCallback(() => {
+    const idx = roomOrder.indexOf(currentRoomId)
+    const nextIdx = (idx - 1 + roomOrder.length) % roomOrder.length
+    selectRoom(roomOrder[nextIdx])
+  }, [currentRoomId, selectRoom])
+
+  const nextRoom = useCallback(() => {
+    const idx = roomOrder.indexOf(currentRoomId)
+    const nextIdx = (idx + 1) % roomOrder.length
+    selectRoom(roomOrder[nextIdx])
+  }, [currentRoomId, selectRoom])
+
+  // Keyboard navigation: Escape closes modals/drawer; Left/Right arrows walk rooms
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (activeModal) setActiveModal(null)
+        else if (indexOpen) setIndexOpen(false)
+        return
+      }
+      if (activeModal || indexOpen) return
+      if (e.key === 'ArrowRight') nextRoom()
+      if (e.key === 'ArrowLeft') prevRoom()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [activeModal, indexOpen, nextRoom, prevRoom])
+
+  const handleTriggerHotspot = (spot) => {
+    if (spot.action === 'navigate' && spot.targetRoom) {
+      selectRoom(spot.targetRoom)
+    } else if (spot.action === 'modal' && spot.modalType) {
+      setActiveModal(spot.modalType)
+    }
+  }
 
   const handleCopy = async (text, key) => {
     try {
@@ -41,57 +98,57 @@ export default function App() {
   }
 
   return (
-    <div className="lime-sheet">
-      <Navbar
+    <div className="studio-viewport">
+      {/* 3D Interactive Architectural Room */}
+      <RoomStage room={currentRoom} onTriggerHotspot={handleTriggerHotspot} />
+
+      {/* Minimalist Floating SKYLRK x Drake Related HUD */}
+      <StudioHUD
         lang={lang}
         onChangeLang={setLang}
-        nav={content.nav}
-        profile={content.profile}
+        hud={content.hud}
+        rooms={content.rooms}
+        currentRoomId={currentRoomId}
+        onSelectRoom={selectRoom}
+        onPrevRoom={prevRoom}
+        onNextRoom={nextRoom}
+        onOpenIndex={() => setIndexOpen(true)}
+        onOpenContact={() => setActiveModal('contact')}
       />
-      <main>
-        <HeroBento
-          profile={content.profile}
-          onCopyEmail={() => handleCopy(content.profile.email, 'email')}
-          copiedEmail={copiedKey === 'email'}
-        />
-        <ExecutivePillars
-          lang={lang}
-          profile={content.profile}
-          section={content.pillarsSection}
-          specialties={content.specialties}
-          statsBand={content.statsBand}
-        />
-        <ExperienceSection
-          section={content.experienceSection}
-          experiences={content.experiences}
-        />
-        <SkillsBento
-          section={content.skillsSection}
-          techStack={content.techStack}
-          education={content.education}
-          complementaryCourses={content.complementaryCourses}
-        />
-        <EducationAndSoftSkills
-          section={content.faqSection}
-          faqs={content.faqs}
-        />
-        <ContactSection
-          profile={content.profile}
-          nav={content.nav}
-          section={content.contactSection}
-          onCopy={handleCopy}
-          copiedKey={copiedKey}
-        />
-      </main>
 
-      {/* Subtle Toast Notification */}
+      {/* Interactive Hotspot Modals (Agent Simulator, Workflows, Build Cases, Contact...) */}
+      <HotspotModal
+        modalType={activeModal}
+        modals={content.modals}
+        hud={content.hud}
+        onClose={() => setActiveModal(null)}
+        onNavigateRoom={selectRoom}
+        onSwitchModal={setActiveModal}
+        onCopy={handleCopy}
+        copiedKey={copiedKey}
+      />
+
+      {/* Quick Directory Drawer */}
+      <QuickIndexDrawer
+        open={indexOpen}
+        onClose={() => setIndexOpen(false)}
+        quickIndex={content.quickIndex}
+        rooms={content.rooms}
+        currentRoomId={currentRoomId}
+        onJumpRoom={selectRoom}
+        onOpenHotspotModal={setActiveModal}
+        onOpenContact={() => setActiveModal('contact')}
+        hud={content.hud}
+      />
+
+      {/* Copy Feedback Toast */}
       {copiedKey && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-6 bottom-6 z-50 rounded-full bg-[#d4f56a] px-4 py-2.5 text-[13px] font-bold text-[#151613] shadow-xl"
+          className="fixed right-5 bottom-24 z-[60] rounded-full bg-[#d4f56a] px-4 py-2 text-[12.5px] font-bold text-[#111310] shadow-xl"
         >
-          {copiedKey === 'email' ? content.toasts.email : content.toasts.phone}
+          {copiedKey === 'email' ? content.hud.emailCopied : content.hud.phoneCopied}
         </div>
       )}
     </div>
