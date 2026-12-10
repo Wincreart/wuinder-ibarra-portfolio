@@ -53,6 +53,7 @@
 .studio-viewport {
   position: fixed;
   inset: 0;
+  container-type: size;
   background-color: var(--bg-void);
   overflow: hidden;
 }
@@ -77,29 +78,31 @@
   display: none;
 }
 
-/* Exact aspect-locked 16:9 desktop stage — ZERO cropping, always touches full width or height */
+/* Exact 16:9 full-viewport desktop stage — zero top/bottom/side gaps, zero distortion, locked hotspots */
 .room-canvas-desktop {
-  position: relative;
-  width: min(100vw, calc(100dvh * 16 / 9));
-  height: min(100dvh, calc(100vw * 9 / 16));
-  flex-shrink: 0;
-  box-shadow: 0 0 80px rgba(0, 0, 0, 0.68);
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -54%);
+  width: max(100cqw, calc(100cqh * 16 / 9));
+  height: max(100cqh, calc(100cqw * 9 / 16));
 }
 
-/* Dedicated 9:16 portrait mobile stage — ZERO cropping, zero horizontal scroll */
+/* Dedicated 9:16 full-viewport portrait mobile stage — zero top/bottom gaps on modern tall phones */
 .room-canvas-mobile-portrait {
-  position: relative;
-  width: min(100vw, calc(100dvh * 9 / 16));
-  height: min(100dvh, calc(100vw * 16 / 9));
-  flex-shrink: 0;
-  box-shadow: 0 0 64px rgba(0, 0, 0, 0.62);
+  position: absolute;
+  top: 50%;
+  left: 48%;
+  transform: translate(-48%, -50%);
+  width: max(100cqw, calc(100cqh * 9 / 16));
+  height: max(100cqh, calc(100cqw * 16 / 9));
 }
 
 /* Temporary fallback horizontal-pan canvas for rooms without a dedicated portrait asset yet */
 .room-canvas-mobile {
   position: relative;
-  height: 100dvh;
-  width: max(100vw, calc(100dvh * 16 / 9));
+  height: 100cqh;
+  width: max(100cqw, calc(100cqh * 16 / 9));
   flex-shrink: 0;
 }
 

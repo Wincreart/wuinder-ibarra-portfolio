@@ -125,24 +125,15 @@ export default function RoomStage({ room, onTriggerHotspot }) {
   return (
     <div key={room.id} className="room-enter relative h-full w-full overflow-hidden">
       {!isPortrait ? (
-        /* LANDSCAPE / DESKTOP STAGE (16:9 intact, zero cropping) */
-        <div className="relative flex h-full w-full items-center justify-center">
-          <img
-            src={desktopImageSrc}
-            alt=""
-            aria-hidden="true"
-            draggable="false"
-            className="pointer-events-none absolute inset-0 h-full w-full scale-110 select-none object-cover opacity-55 blur-2xl saturate-125"
-          />
-
-          <div className="room-canvas-desktop z-10">
+        /* LANDSCAPE / DESKTOP STAGE (100% edge-to-edge full viewport, exact 16:9 proportions) */
+        <div className="relative h-full w-full overflow-hidden">
+          <div className="room-canvas-desktop">
             <img
               src={desktopImageSrc}
               alt={room.name}
               draggable="false"
-              decoding="async"
               fetchPriority="high"
-              className="h-full w-full select-none object-contain"
+              className="h-full w-full select-none object-cover"
             />
             {room.hotspots.map((spot) => (
               <HotspotMarker
@@ -154,24 +145,15 @@ export default function RoomStage({ room, onTriggerHotspot }) {
           </div>
         </div>
       ) : showDedicatedPortrait ? (
-        /* PORTRAIT / MOBILE STAGE (9:16 intact, zero cropping, zero horizontal scroll) */
-        <div className="relative flex h-full w-full items-center justify-center">
-          <img
-            src={mobilePortraitSrc}
-            alt=""
-            aria-hidden="true"
-            draggable="false"
-            className="pointer-events-none absolute inset-0 h-full w-full scale-110 select-none object-cover opacity-60 blur-2xl saturate-125"
-          />
-
-          <div className="room-canvas-mobile-portrait z-10">
+        /* PORTRAIT / MOBILE STAGE (100% edge-to-edge full viewport, exact 9:16 proportions) */
+        <div className="relative h-full w-full overflow-hidden">
+          <div className="room-canvas-mobile-portrait">
             <img
               src={mobilePortraitSrc}
               alt={room.name}
               draggable="false"
-              decoding="async"
               fetchPriority="high"
-              className="h-full w-full select-none object-contain"
+              className="h-full w-full select-none object-cover"
             />
             {room.hotspots.map((spot) => (
               <HotspotMarker
@@ -194,7 +176,6 @@ export default function RoomStage({ room, onTriggerHotspot }) {
               src={desktopImageSrc}
               alt={room.name}
               draggable="false"
-              decoding="async"
               fetchPriority="high"
               className="h-full w-full select-none object-cover"
             />
