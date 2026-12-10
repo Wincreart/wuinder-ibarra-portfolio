@@ -12,7 +12,7 @@ function getInitialRoom() {
   } catch {
     // ignore
   }
-  return 'lobby'
+  return 'residence'
 }
 
 export default function App() {
@@ -29,7 +29,7 @@ export default function App() {
   const [copiedKey, setCopiedKey] = useState(null)
 
   const content = studioContent[lang]
-  const currentRoom = content.rooms[currentRoomId]
+  const currentRoom = content.rooms[currentRoomId] || content.rooms.residence
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -63,7 +63,7 @@ export default function App() {
     selectRoom(roomOrder[nextIdx])
   }, [currentRoomId, selectRoom])
 
-  // Keyboard navigation: Escape closes modals/drawer; Left/Right arrows walk rooms
+  // Keyboard shortcuts: Escape closes modals/drawer; Left/Right arrows walk rooms
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -84,6 +84,8 @@ export default function App() {
       selectRoom(spot.targetRoom)
     } else if (spot.action === 'modal' && spot.modalType) {
       setActiveModal(spot.modalType)
+    } else if (spot.action === 'external' && spot.url) {
+      window.open(spot.url, '_blank', 'noopener,noreferrer')
     }
   }
 
@@ -99,24 +101,22 @@ export default function App() {
 
   return (
     <div className="studio-viewport">
-      {/* 3D Interactive Architectural Room */}
+      {/* 3D Interactive Architectural Space */}
       <RoomStage room={currentRoom} onTriggerHotspot={handleTriggerHotspot} />
 
-      {/* Minimalist Floating SKYLRK x Drake Related HUD */}
+      {/* Minimalist Top Floating HUD (No bottom dock) */}
       <StudioHUD
         lang={lang}
         onChangeLang={setLang}
         hud={content.hud}
         rooms={content.rooms}
-        currentRoomId={currentRoomId}
+        currentRoomId={currentRoom.id}
         onSelectRoom={selectRoom}
-        onPrevRoom={prevRoom}
-        onNextRoom={nextRoom}
         onOpenIndex={() => setIndexOpen(true)}
         onOpenContact={() => setActiveModal('contact')}
       />
 
-      {/* Interactive Hotspot Modals (Agent Simulator, Workflows, Build Cases, Contact...) */}
+      {/* Interactive Hotspot Modals */}
       <HotspotModal
         modalType={activeModal}
         modals={content.modals}
@@ -128,13 +128,13 @@ export default function App() {
         copiedKey={copiedKey}
       />
 
-      {/* Quick Directory Drawer */}
+      {/* Full 7-Space Directory Drawer */}
       <QuickIndexDrawer
         open={indexOpen}
         onClose={() => setIndexOpen(false)}
         quickIndex={content.quickIndex}
         rooms={content.rooms}
-        currentRoomId={currentRoomId}
+        currentRoomId={currentRoom.id}
         onJumpRoom={selectRoom}
         onOpenHotspotModal={setActiveModal}
         onOpenContact={() => setActiveModal('contact')}
@@ -146,7 +146,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-5 bottom-24 z-[60] rounded-full bg-[#d4f56a] px-4 py-2 text-[12.5px] font-bold text-[#111310] shadow-xl"
+          className="fixed right-5 bottom-6 z-[60] rounded-full bg-[#d4f56a] px-4 py-2 text-[12.5px] font-bold text-[#111310] shadow-xl"
         >
           {copiedKey === 'email' ? content.hud.emailCopied : content.hud.phoneCopied}
         </div>

@@ -1,15 +1,16 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ExternalLink } from 'lucide-react'
 import { roomImages, roomOrder } from '../data/studioData'
 
 function HotspotMarker({ spot, onTrigger }) {
-  const isNav = spot.action === 'navigate'
+  const isPortal = Boolean(spot.portal)
+  const isExternal = spot.action === 'external'
 
   // Smart horizontal alignment so labels near left/right edges never get clipped
   const labelPositionClass =
-    spot.x < 22
+    spot.x < 18
       ? 'left-0 translate-x-0'
-      : spot.x > 78
+      : spot.x > 82
         ? 'right-0 translate-x-0'
         : 'left-1/2 -translate-x-1/2'
 
@@ -31,17 +32,21 @@ function HotspotMarker({ spot, onTrigger }) {
         />
 
         {/* Core tactile node */}
-        {isNav ? (
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#d4f56a] bg-[#d4f56a] text-[#111310] shadow-[0_0_28px_rgba(212,245,106,0.65)] transition-transform duration-200 group-hover:scale-110">
+        {isPortal ? (
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#d4f56a] bg-[#d4f56a] text-[#111310] shadow-[0_0_26px_rgba(212,245,106,0.65)] transition-transform duration-200 group-hover:scale-110">
             <ArrowRight className="h-4 w-4 stroke-[2.6] transition-transform duration-200 group-hover:translate-x-0.5" />
           </span>
         ) : (
           <span className="relative flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#d4f56a] bg-[#10120f]/80 shadow-[0_0_22px_rgba(212,245,106,0.55)] backdrop-blur-sm transition-all duration-200 group-hover:scale-115 group-hover:bg-[#d4f56a]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#d4f56a] transition-colors group-hover:bg-[#10120f]" />
+            {isExternal ? (
+              <ExternalLink className="h-3 w-3 text-[#d4f56a] transition-colors group-hover:text-[#10120f]" />
+            ) : (
+              <span className="h-2.5 w-2.5 rounded-full bg-[#d4f56a] transition-colors group-hover:bg-[#10120f]" />
+            )}
           </span>
         )}
 
-        {/* Minimal word-only label: hidden at rest, revealed cleanly on hover / focus */}
+        {/* Minimal word-only label: hidden at rest, revealed cleanly ONLY on hover / focus */}
         <span
           className={`pointer-events-none absolute top-[calc(100%+6px)] ${labelPositionClass} whitespace-nowrap rounded-full border border-[#d4f56a]/45 bg-[#0b0d0a]/90 px-3.5 py-1.5 text-[12.5px] font-semibold tracking-tight text-[#f3f4ee] opacity-0 translate-y-1.5 scale-95 shadow-[0_10px_28px_rgba(0,0,0,0.65)] backdrop-blur-md transition-all duration-200 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100`}
         >
@@ -58,7 +63,7 @@ export default function RoomStage({ room, onTriggerHotspot }) {
   const mouseTargetRef = useRef({ x: 0, y: 0 })
   const mouseCurrentRef = useRef({ x: 0, y: 0 })
 
-  // Preload all 4 room renders once for instant zero-flicker room transitions
+  // Preload all 7 room renders once for instant zero-flicker room transitions
   useEffect(() => {
     roomOrder.forEach((id) => {
       const img = new Image()
@@ -89,9 +94,9 @@ export default function RoomStage({ room, onTriggerHotspot }) {
     let rafId = 0
 
     const onMouseMove = (e) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2 // -1 to 1
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2
       const ny = (e.clientY / window.innerHeight - 0.5) * 2
-      mouseTargetRef.current = { x: -nx * 1.8, y: -ny * 1.4 } // subtle % pan
+      mouseTargetRef.current = { x: -nx * 1.8, y: -ny * 1.4 }
     }
 
     const animate = () => {
@@ -119,7 +124,7 @@ export default function RoomStage({ room, onTriggerHotspot }) {
 
   return (
     <div key={room.id} className="room-enter relative h-full w-full">
-      {/* DESKTOP / TABLET LANDSCAPE STAGE (locked 16:9 canvas + smooth mouse parallax) */}
+      {/* DESKTOP / TABLET LANDSCAPE STAGE */}
       <div className="hidden h-full w-full md:block">
         <div
           ref={desktopCanvasRef}
@@ -164,7 +169,7 @@ export default function RoomStage({ room, onTriggerHotspot }) {
         </div>
       </div>
 
-      {/* Subtle architectural vignette so HUD pills stay legible */}
+      {/* Subtle architectural vignette */}
       <div className="room-vignette" aria-hidden="true" />
     </div>
   )

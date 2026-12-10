@@ -1,4 +1,4 @@
-import { ArrowUpRight, Sparkles, X } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Sparkles, X } from 'lucide-react'
 import { brandContact, roomImages, roomOrder } from '../data/studioData'
 
 export default function QuickIndexDrawer({
@@ -46,16 +46,20 @@ export default function QuickIndexDrawer({
           </button>
         </div>
 
-        {/* Rooms Visual Directory */}
+        {/* Full 7-Space Visual Directory */}
         <div className="mt-6">
           <div className="font-mono-data mb-3 text-[11px] font-semibold tracking-wider text-[#989c91] uppercase">
             {quickIndex.roomsTitle}
           </div>
 
-          <div className="space-y-3.5">
+          <div className="space-y-3">
             {roomOrder.map((id) => {
               const r = rooms[id]
               const isCurrent = id === currentRoomId
+              const modalOrExternal = r.hotspots.filter(
+                (spot) => spot.action === 'modal' || spot.action === 'external',
+              )
+
               return (
                 <div
                   key={id}
@@ -76,18 +80,18 @@ export default function QuickIndexDrawer({
                     <img
                       src={roomImages[id]}
                       alt={r.name}
-                      className="h-16 w-28 shrink-0 rounded-xl object-cover ring-1 ring-white/10"
+                      className="h-14 w-24 shrink-0 rounded-xl object-cover ring-1 ring-white/10"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="font-mono-data text-[11px] font-bold text-[#d4f56a]">
                           {r.num}
                         </span>
-                        <span className="text-[15px] font-bold text-[#f3f4ee] group-hover:text-[#d4f56a]">
+                        <span className="text-[14.5px] font-bold text-[#f3f4ee] group-hover:text-[#d4f56a]">
                           {r.name}
                         </span>
                       </div>
-                      <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-[#989c91]">
+                      <p className="mt-0.5 line-clamp-1 text-[12px] text-[#989c91]">
                         {r.tagline}
                       </p>
                     </div>
@@ -96,28 +100,40 @@ export default function QuickIndexDrawer({
                     </span>
                   </button>
 
-                  {/* Direct Hotspot Shortcuts */}
-                  <div className="flex flex-wrap gap-1.5 border-t border-white/8 bg-[#0f120d] px-3 py-2.5">
-                    {r.hotspots
-                      .filter((spot) => spot.action === 'modal')
-                      .map((spot) => (
-                        <button
-                          key={spot.id}
-                          type="button"
-                          onClick={() => {
-                            onJumpRoom(id)
-                            onClose()
-                            onOpenHotspotModal(spot.modalType)
-                          }}
-                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/10 bg-[#171b15] px-2.5 py-1 text-[11.5px] font-medium text-[#d4d7cd] transition-colors hover:border-[#d4f56a]/60 hover:text-[#d4f56a]"
-                        >
-                          {spot.modalType === 'agent-sim' && (
-                            <Sparkles className="h-3 w-3 text-[#d4f56a]" />
-                          )}
-                          <span>{spot.label}</span>
-                        </button>
-                      ))}
-                  </div>
+                  {modalOrExternal.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 border-t border-white/8 bg-[#0f120d] px-3 py-2">
+                      {modalOrExternal.map((spot) =>
+                        spot.action === 'external' ? (
+                          <a
+                            key={spot.id}
+                            href={spot.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#171b15] px-2.5 py-1 text-[11.5px] font-medium text-[#d4d7cd] transition-colors hover:border-[#d4f56a]/60 hover:text-[#d4f56a]"
+                          >
+                            <span>{spot.label}</span>
+                            <ExternalLink className="h-2.5 w-2.5 text-[#d4f56a]" />
+                          </a>
+                        ) : (
+                          <button
+                            key={spot.id}
+                            type="button"
+                            onClick={() => {
+                              onJumpRoom(id)
+                              onClose()
+                              onOpenHotspotModal(spot.modalType)
+                            }}
+                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/10 bg-[#171b15] px-2.5 py-1 text-[11.5px] font-medium text-[#d4d7cd] transition-colors hover:border-[#d4f56a]/60 hover:text-[#d4f56a]"
+                          >
+                            {spot.modalType === 'agent-sim' && (
+                              <Sparkles className="h-3 w-3 text-[#d4f56a]" />
+                            )}
+                            <span>{spot.label}</span>
+                          </button>
+                        ),
+                      )}
+                    </div>
+                  )}
                 </div>
               )
             })}

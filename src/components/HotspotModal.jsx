@@ -6,9 +6,11 @@ import {
   Check,
   Copy,
   Cpu,
+  ExternalLink,
   Layers,
   Linkedin,
   Loader2,
+  Lock,
   Mail,
   Phone,
   Play,
@@ -95,10 +97,109 @@ function WhoView({ data, hud, onEnterLab, onOpenContact }) {
   )
 }
 
-/* ==================== 2. LIVE INTERACTIVE AI AGENT SIMULATOR ==================== */
+/* ==================== 2. RED B (COMING SOON STEALTH PROJECT) ==================== */
+function RedBView({ data }) {
+  const waHref = `https://wa.me/${brandContact.phoneRaw}?text=${encodeURIComponent(data.whatsappText)}`
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-mono-data inline-flex items-center gap-2 text-[11px] font-semibold tracking-wider text-[#d4f56a] uppercase">
+          <Lock className="h-3.5 w-3.5" />
+          {data.eyebrow}
+        </span>
+        <span className="font-mono-data rounded-full border border-[#d4f56a]/35 bg-[#d4f56a]/12 px-3 py-1 text-[10.5px] font-bold text-[#d4f56a]">
+          {data.badge}
+        </span>
+      </div>
+
+      <div>
+        <h2 className="text-4xl font-extrabold tracking-tight text-[#f3f4ee]">
+          {data.title}
+        </h2>
+        <p className="mt-2 text-[15.5px] font-medium text-[#d4d7cd]">
+          {data.subtitle}
+        </p>
+      </div>
+
+      <div className="rounded-2xl border border-[#d4f56a]/20 bg-[#141812] p-5 text-[14.5px] leading-relaxed text-[#989c91]">
+        {data.description}
+      </div>
+
+      <div className="flex justify-end border-t border-white/10 pt-4">
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#d4f56a] px-5 text-[13.5px] font-bold text-[#111310] transition-colors hover:bg-[#c6ea52]"
+        >
+          <span>{data.ctaLabel}</span>
+          <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  )
+}
+
+/* ==================== 3. PIÑA AGENCIA CREATIVA ==================== */
+function PinaAgencyView({ data, onOpenContact }) {
+  return (
+    <div className="space-y-6">
+      <div>
+        <span className="font-mono-data text-[11px] font-semibold tracking-wider text-[#d4f56a] uppercase">
+          {data.eyebrow}
+        </span>
+        <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#f3f4ee] sm:text-3xl">
+          {data.title}
+        </h2>
+        <p className="mt-2 text-[14.5px] leading-relaxed text-[#989c91]">
+          {data.subtitle}
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {data.pillars.map((p) => (
+          <div
+            key={p.title}
+            className="rounded-2xl border border-white/10 bg-[#161a14] p-4"
+          >
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#d4f56a]" />
+              <h3 className="text-[14.5px] font-bold text-[#f3f4ee]">{p.title}</h3>
+            </div>
+            <p className="mt-2 text-[13px] leading-relaxed text-[#989c91]">
+              {p.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap justify-end gap-3 border-t border-white/10 pt-4">
+        <a
+          href={brandContact.pinaWeb}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#d4f56a]/45 bg-[#d4f56a]/10 px-5 text-[13px] font-bold text-[#d4f56a] transition-colors hover:bg-[#d4f56a] hover:text-[#111310]"
+        >
+          <span>{data.visitWebLabel}</span>
+          <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+        <button
+          type="button"
+          onClick={onOpenContact}
+          className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full bg-[#d4f56a] px-5 text-[13px] font-bold text-[#111310] transition-colors hover:bg-[#c6ea52]"
+        >
+          <span>{data.ctaLabel}</span>
+          <ArrowUpRight className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/* ==================== 4. LIVE INTERACTIVE AI AGENT SIMULATOR ==================== */
 function AgentSimView({ data, onOpenContact }) {
   const [scenarioIdx, setScenarioIdx] = useState(0)
-  const [status, setStatus] = useState('idle') // 'idle' | 'running' | 'done'
+  const [status, setStatus] = useState('idle')
   const [visibleSteps, setVisibleSteps] = useState(0)
   const timersRef = useRef([])
 
@@ -152,7 +253,6 @@ function AgentSimView({ data, onOpenContact }) {
         </p>
       </div>
 
-      {/* Scenario Selector */}
       <div>
         <div className="font-mono-data mb-2 text-[11px] uppercase tracking-wider text-[#989c91]">
           {data.selectLabel}
@@ -183,7 +283,6 @@ function AgentSimView({ data, onOpenContact }) {
         </div>
       </div>
 
-      {/* Live Execution Terminal */}
       <div className="rounded-2xl border border-[#d4f56a]/25 bg-[#0b0d0a] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
           <div className="flex items-center gap-2 text-[12.5px] text-[#d4d7cd]">
@@ -218,7 +317,6 @@ function AgentSimView({ data, onOpenContact }) {
           </button>
         </div>
 
-        {/* Trace Output */}
         <div className="mt-4 space-y-2.5">
           {status === 'idle' && (
             <div className="flex items-center gap-3 rounded-xl border border-dashed border-white/12 bg-white/[0.02] px-4 py-5 text-[13px] text-[#989c91]">
@@ -281,9 +379,9 @@ function AgentSimView({ data, onOpenContact }) {
   )
 }
 
-/* ==================== 3. INTERACTIVE WORKFLOWS (GHL + n8n) ==================== */
+/* ==================== 5. INTERACTIVE WORKFLOWS (GHL + n8n) ==================== */
 function WorkflowsView({ data, onOpenContact }) {
-  const [selectedId, setSelectedId] = useState(data.nodes[3].id) // default to GoHighLevel node
+  const [selectedId, setSelectedId] = useState(data.nodes[3].id)
   const activeNode = data.nodes.find((n) => n.id === selectedId) || data.nodes[0]
 
   return (
@@ -300,7 +398,6 @@ function WorkflowsView({ data, onOpenContact }) {
         </p>
       </div>
 
-      {/* Connected Interactive Node Chain */}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
         {data.nodes.map((node) => {
           const active = node.id === activeNode.id
@@ -330,7 +427,6 @@ function WorkflowsView({ data, onOpenContact }) {
         })}
       </div>
 
-      {/* Selected Node Detail Card */}
       <div className="rounded-2xl border border-[#d4f56a]/30 bg-[#141812] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
@@ -362,7 +458,7 @@ function WorkflowsView({ data, onOpenContact }) {
   )
 }
 
-/* ==================== 4. INTERACTIVE PROJECT ARCHITECT ("WHAT TO BUILD?") ==================== */
+/* ==================== 6. INTERACTIVE PROJECT ARCHITECT ==================== */
 function ArchitectView({ data }) {
   const [selectedIdx, setSelectedIdx] = useState(0)
   const option = data.options[selectedIdx]
@@ -382,7 +478,6 @@ function ArchitectView({ data }) {
         </p>
       </div>
 
-      {/* Selector Pills */}
       <div className="flex flex-wrap gap-2">
         {data.options.map((opt, idx) => {
           const active = idx === selectedIdx
@@ -403,7 +498,6 @@ function ArchitectView({ data }) {
         })}
       </div>
 
-      {/* Blueprint Card */}
       <div className="rounded-2xl border border-[#d4f56a]/25 bg-[#131711] p-5">
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#d4f56a]/15 text-[#d4f56a]">
@@ -462,7 +556,7 @@ function ArchitectView({ data }) {
   )
 }
 
-/* ==================== 5. BUILD STUDIO SHOWCASES (WEB / APPS / SOFTWARE) ==================== */
+/* ==================== 7. BUILD STUDIO SHOWCASES ==================== */
 function ShowcaseView({ data, onOpenContact }) {
   return (
     <div className="space-y-5">
@@ -521,7 +615,7 @@ function ShowcaseView({ data, onOpenContact }) {
   )
 }
 
-/* ==================== 6. WAR ROOM: AUTHORITY & BRANDS ==================== */
+/* ==================== 8. WAR ROOM: AUTHORITY & BRANDS ==================== */
 function AuthorityView({ data }) {
   return (
     <div className="space-y-6">
@@ -580,7 +674,7 @@ function AuthorityView({ data }) {
   )
 }
 
-/* ==================== 7. WAR ROOM: IMPACT METRICS ==================== */
+/* ==================== 9. WAR ROOM: IMPACT METRICS ==================== */
 function MetricsView({ data, onOpenContact }) {
   return (
     <div className="space-y-6">
@@ -622,7 +716,7 @@ function MetricsView({ data, onOpenContact }) {
   )
 }
 
-/* ==================== 8. DIRECT CONTACT CONSOLE ==================== */
+/* ==================== 10. DIRECT CONTACT CONSOLE ==================== */
 function ContactConsoleView({ data, hud, onCopy, copiedKey }) {
   const [topicIdx, setTopicIdx] = useState(0)
   const topic = data.topics[topicIdx]
@@ -640,7 +734,6 @@ function ContactConsoleView({ data, hud, onCopy, copiedKey }) {
         <p className="mt-2 text-[14.5px] leading-relaxed text-[#989c91]">{data.subtitle}</p>
       </div>
 
-      {/* Topic Selector */}
       <div>
         <div className="font-mono-data mb-2 text-[11px] uppercase tracking-wider text-[#989c91]">
           {data.topicsLabel}
@@ -666,7 +759,6 @@ function ContactConsoleView({ data, hud, onCopy, copiedKey }) {
         </div>
       </div>
 
-      {/* Primary Action Buttons */}
       <div className="flex flex-wrap gap-3">
         <a
           href={waHref}
@@ -689,7 +781,6 @@ function ContactConsoleView({ data, hud, onCopy, copiedKey }) {
         </a>
       </div>
 
-      {/* Copy Direct Channels */}
       <div className="border-t border-white/10 pt-5">
         <div className="font-mono-data mb-2.5 text-[11px] uppercase tracking-wider text-[#989c91]">
           {data.directLabel}
@@ -779,6 +870,15 @@ export default function HotspotModal({
             onOpenContact={() => onSwitchModal('contact')}
           />
         )
+      case 'redb':
+        return <RedBView data={modals.redb} />
+      case 'pina-agency':
+        return (
+          <PinaAgencyView
+            data={modals.pinaAgency}
+            onOpenContact={() => onSwitchModal('contact')}
+          />
+        )
       case 'agent-sim':
         return (
           <AgentSimView
@@ -838,7 +938,6 @@ export default function HotspotModal({
         onClick={(e) => e.stopPropagation()}
         className="modal-enter studio-scroll relative max-h-[88dvh] w-full max-w-3xl overflow-y-auto rounded-[28px] border border-[#d4f56a]/30 bg-[#10130e]/96 p-5 shadow-[0_32px_90px_rgba(0,0,0,0.85)] sm:p-8"
       >
-        {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
