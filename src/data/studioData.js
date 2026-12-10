@@ -3,7 +3,7 @@ export const brandContact = {
   studioTag: 'AI STUDIO',
   phone: '+57 314 4857412',
   phoneRaw: '573144857412',
-  email: 'winder.parra.20@gmail.com',
+  email: 'info@pinaagencia.com',
   linkedin: 'https://www.linkedin.com/in/winder-parra/',
   pinaWeb: 'https://pinaagencia.com',
   photoPath: '/foto_wuinder.jpg',
@@ -241,7 +241,7 @@ export const studioContent = {
         name: 'AI Lab',
         shortName: 'AI Lab',
         tagline:
-          'Sistemas agénticos autónomos, automatización B2B/B2C con GoHighLevel & n8n y arquitectura de IA.',
+          'Sistemas agénticos autónomos, automatización B2B/B2C con CRM + n8n + APIs y arquitectura impulsada por la IA.',
         hotspots: [
           {
             id: 'ai-workflows',
@@ -292,7 +292,7 @@ export const studioContent = {
         name: 'Piña Agencia',
         shortName: 'Piña Agencia',
         tagline:
-          'Estudio creativo enfocado en branding, crecimiento digital, soluciones con IA y estrategias para mercados exigentes.',
+          'Estudio creativo enfocado en branding, crecimiento digital, creación de contenido, soluciones con IA y estrategias para mercados exigentes.',
         hotspots: [
           {
             id: 'pina-branding',
@@ -427,7 +427,7 @@ export const studioContent = {
         subtitle: 'AI Systems Architect · Agentic Workflows · Web, Apps & Software · Growth',
         bio: [
           'Construyo sistemas inteligentes donde la Inteligencia Artificial, el desarrollo de software robusto y el Growth Marketing trabajan como una sola máquina.',
-          'Con más de 10 años liderando estrategias digitales, operaciones de alta escala (+2.000 clientes mensuales) y equipos multidisciplinarios, hoy transformo ideas ambiciosas en productos reales: desde sistemas agénticos autónomos y workflows en GoHighLevel y n8n hasta webs inmersivas, apps y plataformas a medida.',
+          'Con más de 10 años liderando estrategias digitales, operaciones de alta escala (+2.000 clientes mensuales) y equipos multidisciplinarios, hoy transformo ideas ambiciosas en productos reales: desde sistemas agénticos autónomos y workflows en CRM y n8n hasta webs inmersivas, apps y plataformas a medida.',
         ],
         pillars: [
           {
@@ -440,22 +440,21 @@ export const studioContent = {
           },
           {
             title: 'Workflows B2B & B2C',
-            desc: 'Arquitectura comercial con GoHighLevel (GHL), n8n, CRM y seguimiento automatizado 24/7.',
+            desc: 'Arquitectura comercial con CRM, n8n y seguimiento automatizado 24/7.',
           },
           {
             title: 'Growth & Estrategia',
             desc: 'Tecnología conectada a ingresos: adquisición, embudos, Paid Media y retención medible.',
           },
         ],
-        ctaLabel: 'Ir al AI Lab',
-        ctaSecondary: 'Iniciar conversación',
+        ctaLabel: 'Iniciar conversación',
       },
       redb: {
         eyebrow: '01 · PROYECTO CONFIDENCIAL · PRÓXIMAMENTE',
         title: 'RED B',
         badge: 'EN DESARROLLO',
         subtitle:
-          'Una nueva iniciativa impulsada por Inteligencia Artificial que se está cocinando dentro del laboratorio de Winder Parra.',
+          'Una nueva iniciativa que viene a cambiar el paradigma eléctrico en Venezuela y el mundo, impulsada por tecnología de primer nivel que se está cocinando dentro del laboratorio de Winder Parra.',
         description:
           'RED B está actualmente en fase de arquitectura y prototipado privado. Si quieres enterarte antes del lanzamiento oficial o explorar una alianza estratégica, déjame un mensaje directo.',
         ctaLabel: 'Solicitar acceso anticipado',
@@ -465,18 +464,18 @@ export const studioContent = {
         eyebrow: '04 · ESTUDIO CREATIVO & SOLUCIONES DIGITALES',
         title: 'Piña Agencia Creativa',
         subtitle:
-          'Dirección comercial, branding, estrategias digitales para el mercado inmobiliario de EE. UU., GoHighLevel CRM y automatización con IA.',
+          'Dirección comercial, branding, estrategias digitales para cualquier nicho, CRM y automatización con IA.',
         pillars: [
           {
             title: 'Branding & Dirección Creativa',
             desc: 'Identidad visual, sistemas de contenido multiplataforma y posicionamiento comercial de alto impacto.',
           },
           {
-            title: 'Paid Media & Real Estate EE. UU.',
-            desc: 'Campañas de adquisición en Meta Ads y Google Ads orientadas a oportunidades reales de negocio.',
+            title: 'Paid Media & Creación de Contenido',
+            desc: 'Contenido que genera leads y campañas de adquisición en Meta Ads y Google Ads orientadas a oportunidades reales de negocio.',
           },
           {
-            title: 'GoHighLevel & Workflows IA',
+            title: 'CRM & Workflows IA',
             desc: 'Implementación de CRM, automatización comercial y agentes inteligentes para convertir leads 24/7.',
           },
         ],
@@ -538,7 +537,7 @@ export const studioContent = {
       },
       workflows: {
         eyebrow: '03 · MARKETING WORKFLOW AUTOMATION B2B - B2C',
-        title: 'Arquitectura GoHighLevel, n8n & APIs',
+        title: 'Arquitectura CRM, n8n & APIs',
         subtitle:
           'Conecto adquisición, CRM, Inteligencia Artificial y operación interna en ecosistemas sin cuellos de botella. Haz clic en cada nodo para ver el detalle técnico.',
         nodes: [
@@ -566,8 +565,8 @@ export const studioContent = {
           {
             id: 'ghl-crm',
             step: '04',
-            name: 'GoHighLevel (GHL) & CRM',
-            tools: 'GoHighLevel · Pipelines · HubSpot · Automations',
+            name: 'CRM & API',
+            tools: 'CRM · Pipelines · Nutrición · Seguimiento · Automations',
             desc: 'Pipelines comerciales vivos, seguimiento multicanal (WhatsApp, SMS, Email), agendamiento automático y reactivación de bases de datos.',
           },
           {
@@ -590,10 +589,10 @@ export const studioContent = {
             id: 'agents',
             label: 'Sistema Agéntico IA',
             headline: 'Agentes autónomos conectados a tu operación real',
-            stack: ['AI Agents', 'n8n', 'GoHighLevel (GHL)', 'OpenAI / Gemini / Claude', 'APIs & Webhooks'],
+            stack: ['AI Agents', 'n8n', 'CRM', 'Claude Code / Gemini / ChatGPT', 'APIs & Webhooks'],
             deliverables: [
               'Diseño de arquitectura multi-agente y flujos de decisión',
-              'Conexión nativa a WhatsApp, CRM GoHighLevel, correo y calendarios',
+              'Conexión nativa a WhatsApp, CRM, correo y calendarios',
               'Panel de monitoreo, métricas y control humano cuando haga falta',
             ],
             whatsappText: 'Hola Winder, vi tu AI Studio y quiero conversar sobre un Sistema Agéntico de IA.',
@@ -626,7 +625,7 @@ export const studioContent = {
             id: 'software',
             label: 'Software + Automatización',
             headline: 'Software robusto a medida + Workflows B2B/B2C sin fricción',
-            stack: ['Custom Software', 'GoHighLevel (GHL)', 'n8n', 'REST / GraphQL APIs', 'CRM & ERP Bridges'],
+            stack: ['Custom Software', 'CRM', 'n8n', 'REST / GraphQL APIs', 'CRM & ERP Bridges'],
             deliverables: [
               'Herramientas internas a medida que eliminan trabajo manual repetitivo',
               'Puentes entre CRM, facturación, marketing y operación comercial',
@@ -705,20 +704,20 @@ export const studioContent = {
           cases: [
             {
               title: 'Motores de Automatización CRM & Operaciones',
-              type: 'Middleware · GoHighLevel + n8n + APIs',
+              type: 'Middleware · CRM + n8n + APIs',
               desc: 'Sistemas robustos que conectan CRM, bases de datos, mensajería, facturación y reportes con tolerancia a fallos y trazabilidad completa.',
-              stack: ['GoHighLevel API', 'n8n', 'Webhooks', 'Node / Python'],
+              stack: ['CRM', 'API', 'n8n', 'Webhooks', 'Node / Python'],
             },
             {
               title: 'Herramientas Internas & Automatización Operativa',
               type: 'Internal Software · Escalabilidad',
-              desc: 'Plataformas internas para gestión de proyectos, control de entregables y distribución de tareas en equipos de alto volumen (+2.000 clientes/mes).',
+              desc: 'Plataformas internas para gestión de proyectos, control de entregables y distribución de tareas en equipos de alto volumen.',
               stack: ['Full-Stack Web', 'API Design', 'Automation', 'Cloud'],
             },
             {
               title: 'Integración de Agentes IA en Software Existente',
               type: 'AI Engineering · Sistemas Híbridos',
-              desc: 'Inyección de capacidades agénticas dentro de flujos y plataformas que ya usas (GoHighLevel, HubSpot, Salesforce, Zoho, Slack, Notion).',
+              desc: 'Inyección de capacidades agénticas dentro de flujos y plataformas que ya usas (CRM, ERP, MCP, API de terceros).',
               stack: ['AI Agents', 'Tool Calling', 'CRM Sync', 'Security'],
             },
           ],
@@ -734,8 +733,8 @@ export const studioContent = {
           {
             company: 'Piña Agency',
             year: '2026 – Actualidad',
-            tag: 'EE. UU. · GoHighLevel & IA',
-            desc: 'Dirección comercial, estrategia digital para real estate en EE. UU., arquitectura GoHighLevel, workflows y soluciones con Agentes IA.',
+            tag: 'EE. UU. · CRM & IA',
+            desc: 'Dirección comercial, estrategia digital para cualquier sector, arquitectura, workflows y soluciones con Agentes IA.',
           },
           {
             company: 'Virtual AssistTeam LLC',
@@ -758,7 +757,7 @@ export const studioContent = {
         ],
         stackTitle: 'Ecosistema que domino en producción',
         stackGroups: [
-          { name: 'AI & Workflows', items: ['AI Agents', 'GoHighLevel (GHL)', 'n8n', 'APIs & Webhooks', 'Vibe Coding'] },
+          { name: 'AI & Workflows', items: ['AI Agents', 'CRM', 'n8n', 'APIs & Webhooks', 'Vibe Coding'] },
           { name: 'Web, Apps & Dev', items: ['React / Vite', 'Tailwind CSS', 'Node / Python', 'WooCommerce', 'Cloudflare'] },
           { name: 'Growth & CRM', items: ['Meta Ads', 'Google Ads', 'TikTok Ads', 'HubSpot', 'Salesforce', 'ActiveCampaign'] },
         ],
@@ -771,7 +770,7 @@ export const studioContent = {
         kpis: [
           { value: '+10', label: 'Años en la intersección de Marketing Digital, Growth y Tecnología.' },
           { value: '+2.000', label: 'Clientes mensuales recurrentes supervisados en operaciones de Ads y CRM.' },
-          { value: '+500', label: 'Leads mensuales generados con Paid Media y embudos de conversión.' },
+          { value: '+50.000', label: 'Leads en total generados con Paid Media y embudos de conversión.' },
           { value: '+10.000', label: 'Contactos activados con automatización de email y nurturing.' },
         ],
         ctaLabel: 'Llevemos esto a tu proyecto',
@@ -780,11 +779,11 @@ export const studioContent = {
         eyebrow: 'ESTACIÓN DE CONTACTO DIRECTO',
         title: 'Construyamos algo fuera de lo común.',
         subtitle:
-          'Cuéntame qué quieres crear — un sistema con Agentes de IA, automatizar tu operación con GoHighLevel/n8n, una web inmersiva, una app o software a medida — y diseñamos el plan.',
+          'Cuéntame qué quieres crear — un sistema con Agentes de IA, automatizar tu operación con CRM/n8n, una web inmersiva, una app o software a medida — y diseñamos el plan.',
         topicsLabel: '¿Sobre qué quieres hablar?',
         topics: [
           { id: 'agents', label: 'Sistemas Agénticos IA', msg: 'Hola Winder, quiero hablar contigo sobre implementar Sistemas Agénticos de IA.' },
-          { id: 'workflows', label: 'GoHighLevel & n8n', msg: 'Hola Winder, quiero automatizar mis flujos de marketing y CRM con GoHighLevel y n8n.' },
+          { id: 'workflows', label: 'CRM & n8n', msg: 'Hola Winder, quiero automatizar mis flujos de marketing y CRM con n8n.' },
           { id: 'web-app', label: 'Web Inmersiva / App', msg: 'Hola Winder, vi tu estudio interactivo y quiero desarrollar una Web o App.' },
           { id: 'software', label: 'Software a Medida', msg: 'Hola Winder, quiero conversar sobre un proyecto de software robusto a medida.' },
         ],
@@ -992,7 +991,7 @@ export const studioContent = {
         name: 'AI Lab',
         shortName: 'AI Lab',
         tagline:
-          'Autonomous agentic systems, B2B/B2C workflow automation with GoHighLevel & n8n, and AI engineering.',
+          'Autonomous agentic systems, B2B/B2C automation with CRM + n8n + APIs, and AI-driven architecture.',
         hotspots: [
           {
             id: 'ai-workflows',
@@ -1043,7 +1042,7 @@ export const studioContent = {
         name: 'Piña Agency',
         shortName: 'Piña Agency',
         tagline:
-          'Creative studio focused on branding, digital growth, AI solutions, and high-converting market strategies.',
+          'Creative studio focused on branding, digital growth, content creation, AI solutions, and strategies for demanding markets.',
         hotspots: [
           {
             id: 'pina-branding',
@@ -1178,7 +1177,7 @@ export const studioContent = {
         subtitle: 'AI Systems Architect · Agentic Workflows · Web, Apps & Software · Growth',
         bio: [
           'I architect intelligent systems where Artificial Intelligence, robust software engineering, and Growth Marketing run as one unified engine.',
-          'Backed by 10+ years leading digital strategy, high-scale operations (2,000+ monthly recurring clients), and multidisciplinary teams, I turn ambitious ideas into shipped products—from autonomous AI agents and GoHighLevel/n8n workflows to immersive websites, apps, and custom software.',
+          'Backed by 10+ years leading digital strategy, high-scale operations (2,000+ monthly recurring clients), and multidisciplinary teams, I turn ambitious ideas into shipped products—from autonomous AI agents and CRM/n8n workflows to immersive websites, apps, and custom platforms.',
         ],
         pillars: [
           {
@@ -1191,22 +1190,21 @@ export const studioContent = {
           },
           {
             title: 'B2B & B2C Workflows',
-            desc: 'Commercial architecture built on GoHighLevel (GHL), n8n, CRM pipelines, and 24/7 automation.',
+            desc: 'Commercial architecture built on CRM, n8n, and 24/7 automated follow-up.',
           },
           {
             title: 'Growth & Strategy',
             desc: 'Technology tied directly to revenue: acquisition, funnels, Paid Media, and measurable retention.',
           },
         ],
-        ctaLabel: 'Go to AI Lab',
-        ctaSecondary: 'Start a conversation',
+        ctaLabel: 'Start a conversation',
       },
       redb: {
         eyebrow: '01 · STEALTH PROJECT · COMING SOON',
         title: 'RED B',
         badge: 'IN DEVELOPMENT',
         subtitle:
-          'A new AI-powered initiative currently being built inside Winder Parra’s lab.',
+          'A new initiative set to transform the electrical paradigm in Venezuela and around the world, powered by world-class technology currently being engineered inside Winder Parra’s lab.',
         description:
           'RED B is in private architecture and prototyping phase. If you want early access before launch or want to explore a strategic collaboration, send me a direct message.',
         ctaLabel: 'Request early access',
@@ -1216,18 +1214,18 @@ export const studioContent = {
         eyebrow: '04 · CREATIVE STUDIO & DIGITAL SOLUTIONS',
         title: 'Piña Creative Agency',
         subtitle:
-          'Commercial leadership, branding, U.S. real estate digital strategy, GoHighLevel CRM, and AI workflow automation.',
+          'Commercial leadership, branding, digital strategy for any niche, CRM, and AI automation.',
         pillars: [
           {
             title: 'Branding & Creative Direction',
             desc: 'Visual identity, multiplatform content systems, and distinctive commercial positioning.',
           },
           {
-            title: 'Paid Media & U.S. Real Estate',
-            desc: 'Performance acquisition across Meta Ads and Google Ads engineered for real pipeline opportunities.',
+            title: 'Paid Media & Content Creation',
+            desc: 'Lead-generating content and acquisition campaigns across Meta Ads and Google Ads engineered for real business opportunities.',
           },
           {
-            title: 'GoHighLevel & AI Workflows',
+            title: 'CRM & AI Workflows',
             desc: 'CRM architecture, automated commercial follow-up, and intelligent agents converting leads 24/7.',
           },
         ],
@@ -1289,7 +1287,7 @@ export const studioContent = {
       },
       workflows: {
         eyebrow: '03 · MARKETING WORKFLOW AUTOMATION B2B - B2C',
-        title: 'GoHighLevel, n8n & API Architecture',
+        title: 'CRM, n8n & API Architecture',
         subtitle:
           'I connect acquisition, CRM, Artificial Intelligence, and operations into frictionless ecosystems. Click any node to inspect the architecture.',
         nodes: [
@@ -1317,8 +1315,8 @@ export const studioContent = {
           {
             id: 'ghl-crm',
             step: '04',
-            name: 'GoHighLevel (GHL) & CRM',
-            tools: 'GoHighLevel · Pipelines · HubSpot · Automations',
+            name: 'CRM & API',
+            tools: 'CRM · Pipelines · Nurturing · Follow-up · Automations',
             desc: 'Live sales pipelines, multichannel follow-up (WhatsApp, SMS, Email), automated booking, and database reactivation.',
           },
           {
@@ -1341,10 +1339,10 @@ export const studioContent = {
             id: 'agents',
             label: 'Agentic AI System',
             headline: 'Autonomous agents wired directly into your real operations',
-            stack: ['AI Agents', 'n8n', 'GoHighLevel (GHL)', 'OpenAI / Gemini / Claude', 'APIs & Webhooks'],
+            stack: ['AI Agents', 'n8n', 'CRM', 'Claude Code / Gemini / ChatGPT', 'APIs & Webhooks'],
             deliverables: [
               'Multi-agent architecture & decision workflow design',
-              'Native integration with WhatsApp, GoHighLevel CRM, email & calendars',
+              'Native integration with WhatsApp, CRM, email & calendars',
               'Monitoring dashboard, metrics, and human-in-the-loop controls',
             ],
             whatsappText: 'Hi Winder, I explored your AI Studio and want to talk about building an Agentic AI System.',
@@ -1377,7 +1375,7 @@ export const studioContent = {
             id: 'software',
             label: 'Software + Automation',
             headline: 'Robust custom software + frictionless B2B/B2C workflows',
-            stack: ['Custom Software', 'GoHighLevel (GHL)', 'n8n', 'REST / GraphQL APIs', 'CRM & ERP Bridges'],
+            stack: ['Custom Software', 'CRM', 'n8n', 'REST / GraphQL APIs', 'CRM & ERP Bridges'],
             deliverables: [
               'Custom internal tools that eliminate repetitive manual work',
               'Reliable bridges connecting CRM, billing, marketing, and operations',
@@ -1456,20 +1454,20 @@ export const studioContent = {
           cases: [
             {
               title: 'CRM & Commercial Operations Automation Engines',
-              type: 'Middleware · GoHighLevel + n8n + APIs',
+              type: 'Middleware · CRM + n8n + APIs',
               desc: 'Fault-tolerant automation backends linking CRM, databases, messaging, billing, and executive reporting with full traceability.',
-              stack: ['GoHighLevel API', 'n8n', 'Webhooks', 'Node / Python'],
+              stack: ['CRM', 'API', 'n8n', 'Webhooks', 'Node / Python'],
             },
             {
               title: 'Internal Operational Platforms & Tooling',
               type: 'Internal Software · High Scale',
-              desc: 'Custom internal software for project delivery, workflow control, and task routing in high-volume operations (2,000+ monthly clients).',
+              desc: 'Custom internal software for project delivery, workflow control, and task routing in high-volume operations.',
               stack: ['Full-Stack Web', 'API Design', 'Automation', 'Cloud'],
             },
             {
               title: 'Embedding AI Agents into Existing Software',
               type: 'AI Engineering · Hybrid Systems',
-              desc: 'Injecting agentic capabilities into platforms your team already relies on (GoHighLevel, HubSpot, Salesforce, Zoho, Slack, Notion).',
+              desc: 'Injecting agentic capabilities into platforms your team already relies on (CRM, ERP, MCP, third-party APIs).',
               stack: ['AI Agents', 'Tool Calling', 'CRM Sync', 'Security'],
             },
           ],
@@ -1485,8 +1483,8 @@ export const studioContent = {
           {
             company: 'Piña Agency',
             year: '2026 – Present',
-            tag: 'U.S. Market · GoHighLevel & AI',
-            desc: 'Commercial & digital strategy for U.S. real estate, GoHighLevel CRM architecture, automated workflows, and AI Agent deployments.',
+            tag: 'U.S. · CRM & AI',
+            desc: 'Commercial leadership, digital strategy for any industry, architecture, workflows, and AI Agent solutions.',
           },
           {
             company: 'Virtual AssistTeam LLC',
@@ -1509,7 +1507,7 @@ export const studioContent = {
         ],
         stackTitle: 'Production stack I operate',
         stackGroups: [
-          { name: 'AI & Workflows', items: ['AI Agents', 'GoHighLevel (GHL)', 'n8n', 'APIs & Webhooks', 'Vibe Coding'] },
+          { name: 'AI & Workflows', items: ['AI Agents', 'CRM', 'n8n', 'APIs & Webhooks', 'Vibe Coding'] },
           { name: 'Web, Apps & Dev', items: ['React / Vite', 'Tailwind CSS', 'Node / Python', 'WooCommerce', 'Cloudflare'] },
           { name: 'Growth & CRM', items: ['Meta Ads', 'Google Ads', 'TikTok Ads', 'HubSpot', 'Salesforce', 'ActiveCampaign'] },
         ],
@@ -1522,7 +1520,7 @@ export const studioContent = {
         kpis: [
           { value: '10+', label: 'Years operating at the intersection of Digital Marketing, Growth, and Tech.' },
           { value: '2,000+', label: 'Monthly recurring clients overseen across Paid Ads and CRM systems.' },
-          { value: '500+', label: 'Monthly leads generated via Paid Media and conversion funnels.' },
+          { value: '50,000+', label: 'Total leads generated via Paid Media and conversion funnels.' },
           { value: '10,000+', label: 'Contacts activated through email automation and nurturing flows.' },
         ],
         ctaLabel: "Let's apply this to your project",
@@ -1531,11 +1529,11 @@ export const studioContent = {
         eyebrow: 'DIRECT CONTACT STATION',
         title: "Let's build something unforgettable.",
         subtitle:
-          "Tell me what you want to create—an Agentic AI system, GoHighLevel/n8n workflow automation, an immersive website, an app, or custom software—and let's map out the build.",
+          "Tell me what you want to create—an Agentic AI system, CRM/n8n workflow automation, an immersive website, an app, or custom software—and let's map out the build.",
         topicsLabel: 'What would you like to build?',
         topics: [
           { id: 'agents', label: 'Agentic AI Systems', msg: 'Hi Winder, I want to talk about implementing Agentic AI Systems.' },
-          { id: 'workflows', label: 'GoHighLevel & n8n', msg: 'Hi Winder, I want to automate my marketing and CRM workflows with GoHighLevel & n8n.' },
+          { id: 'workflows', label: 'CRM & n8n', msg: 'Hi Winder, I want to automate my marketing and CRM workflows with n8n.' },
           { id: 'web-app', label: 'Immersive Web / App', msg: 'Hi Winder, I explored your interactive studio and want to build a Web or App.' },
           { id: 'software', label: 'Custom Software', msg: 'Hi Winder, I want to discuss a robust custom software project.' },
         ],

@@ -22,7 +22,7 @@ import {
 import { brandContact } from '../data/studioData'
 
 /* ==================== 1. WHO IS WINDER PARRA ==================== */
-function WhoView({ data, hud, onEnterLab, onOpenContact }) {
+function WhoView({ data, hud, onOpenContact }) {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
@@ -78,18 +78,11 @@ function WhoView({ data, hud, onEnterLab, onOpenContact }) {
         <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
-            onClick={onEnterLab}
+            onClick={onOpenContact}
             className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full bg-[#d4f56a] px-5 text-[13px] font-bold text-[#111310] transition-colors hover:bg-[#c6ea52]"
           >
             <span>{data.ctaLabel}</span>
             <ArrowRight className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={onOpenContact}
-            className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 text-[13px] font-semibold text-[#f3f4ee] transition-colors hover:border-[#d4f56a]/60"
-          >
-            <span>{data.ctaSecondary}</span>
           </button>
         </div>
       </div>
@@ -863,10 +856,6 @@ export default function HotspotModal({
           <WhoView
             data={modals.who}
             hud={hud}
-            onEnterLab={() => {
-              onClose()
-              onNavigateRoom('ailab')
-            }}
             onOpenContact={() => onSwitchModal('contact')}
           />
         )
