@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ExternalLink } from 'lucide-react'
-import { roomImages, roomMobileImages, roomOrder } from '../data/studioData'
+import {
+  roomFocalPoints,
+  roomImages,
+  roomMobileImages,
+  roomOrder,
+} from '../data/studioData'
 
 function HotspotMarker({ spot, onTrigger, useMobileCoords = false }) {
   const isPortal = Boolean(spot.portal)
@@ -84,6 +89,12 @@ export default function RoomStage({ room, onTriggerHotspot }) {
   const desktopImageSrc = roomImages[room.id]
   const mobilePortraitSrc = roomMobileImages[room.id] || null
   const showDedicatedPortrait = isPortrait && Boolean(mobilePortraitSrc)
+  const focal = roomFocalPoints[room.id] || {
+    desktopX: 50,
+    desktopY: 50,
+    mobileX: 50,
+    mobileY: 50,
+  }
 
   // Viewport-aware idle preloading: ONLY preloads the orientation actually in use
   useEffect(() => {
@@ -127,7 +138,14 @@ export default function RoomStage({ room, onTriggerHotspot }) {
       {!isPortrait ? (
         /* LANDSCAPE / DESKTOP STAGE (100% edge-to-edge full viewport, exact 16:9 proportions) */
         <div className="relative h-full w-full overflow-hidden">
-          <div className="room-canvas-desktop">
+          <div
+            className="room-canvas-desktop"
+            style={{
+              left: `${focal.desktopX}%`,
+              top: `${focal.desktopY}%`,
+              transform: `translate(-${focal.desktopX}%, -${focal.desktopY}%)`,
+            }}
+          >
             <img
               src={desktopImageSrc}
               alt={room.name}
@@ -147,7 +165,14 @@ export default function RoomStage({ room, onTriggerHotspot }) {
       ) : showDedicatedPortrait ? (
         /* PORTRAIT / MOBILE STAGE (100% edge-to-edge full viewport, exact 9:16 proportions) */
         <div className="relative h-full w-full overflow-hidden">
-          <div className="room-canvas-mobile-portrait">
+          <div
+            className="room-canvas-mobile-portrait"
+            style={{
+              left: `${focal.mobileX}%`,
+              top: `${focal.mobileY}%`,
+              transform: `translate(-${focal.mobileX}%, -${focal.mobileY}%)`,
+            }}
+          >
             <img
               src={mobilePortraitSrc}
               alt={room.name}

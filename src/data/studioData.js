@@ -21,7 +21,7 @@ export const roomOrder = [
 
 export const roomImages = {
   residence: '/rooms/00_residence.jpg?v=orig1',
-  lobby: '/rooms/01_lobby.jpg?v=hq',
+  lobby: '/rooms/01_lobby.jpg?v=orig1',
   ailab: '/rooms/02_ailab.jpg?v=hq',
   build: '/rooms/03_build.jpg?v=hq',
   pina: '/rooms/04_pina.jpg?v=hq',
@@ -31,6 +31,13 @@ export const roomImages = {
 
 export const roomMobileImages = {
   residence: '/rooms/00_residence_mobile.jpg?v=orig1',
+  lobby: '/rooms/01_lobby_mobile.jpg?v=orig1',
+}
+
+// Per-room focal anchor (%) so ultra-tall phones or ultra-wide monitors NEVER clip interactive hotspots
+export const roomFocalPoints = {
+  residence: { desktopX: 50, desktopY: 54, mobileX: 48, mobileY: 50 },
+  lobby: { desktopX: 50, desktopY: 50, mobileX: 0, mobileY: 50 },
 }
 
 export const studioContent = {
@@ -135,8 +142,10 @@ export const studioContent = {
         hotspots: [
           {
             id: 'lobby-home',
-            x: 33,
-            y: 58.5,
+            x: 34.8,
+            y: 51.5,
+            mobileX: 4.2,
+            mobileY: 56.0,
             label: 'Home',
             action: 'navigate',
             targetRoom: 'residence',
@@ -144,8 +153,10 @@ export const studioContent = {
           },
           {
             id: 'lobby-stairs',
-            x: 48,
-            y: 62,
+            x: 47.5,
+            y: 55.5,
+            mobileX: 28.5,
+            mobileY: 58.0,
             label: 'AI Lab',
             action: 'navigate',
             targetRoom: 'ailab',
@@ -153,8 +164,10 @@ export const studioContent = {
           },
           {
             id: 'lobby-redb',
-            x: 58.2,
-            y: 69.5,
+            x: 58.6,
+            y: 65.5,
+            mobileX: 49.8,
+            mobileY: 64.2,
             label: 'Red B',
             action: 'modal',
             modalType: 'redb',
@@ -844,8 +857,10 @@ export const studioContent = {
         hotspots: [
           {
             id: 'lobby-home',
-            x: 33,
-            y: 58.5,
+            x: 34.8,
+            y: 51.5,
+            mobileX: 4.2,
+            mobileY: 56.0,
             label: 'Home',
             action: 'navigate',
             targetRoom: 'residence',
@@ -853,8 +868,10 @@ export const studioContent = {
           },
           {
             id: 'lobby-stairs',
-            x: 48,
-            y: 62,
+            x: 47.5,
+            y: 55.5,
+            mobileX: 28.5,
+            mobileY: 58.0,
             label: 'AI Lab',
             action: 'navigate',
             targetRoom: 'ailab',
@@ -862,8 +879,10 @@ export const studioContent = {
           },
           {
             id: 'lobby-redb',
-            x: 58.2,
-            y: 69.5,
+            x: 58.6,
+            y: 65.5,
+            mobileX: 49.8,
+            mobileY: 64.2,
             label: 'Red B',
             action: 'modal',
             modalType: 'redb',
