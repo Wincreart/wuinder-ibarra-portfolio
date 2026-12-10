@@ -26,7 +26,7 @@ export const roomImages = {
   build: '/rooms/03_build.jpg?v=orig1',
   pina: '/rooms/04_pina.jpg?v=orig1',
   warroom: '/rooms/05_warroom.jpg?v=orig1',
-  bedroom: '/rooms/06_bedroom.png?v=hq',
+  bedroom: '/rooms/06_bedroom.jpg?v=orig1',
 }
 
 export const roomMobileImages = {
@@ -36,6 +36,7 @@ export const roomMobileImages = {
   build: '/rooms/03_build_mobile.jpg?v=orig1',
   pina: '/rooms/04_pina_mobile.jpg?v=orig1',
   warroom: '/rooms/05_warroom_mobile.jpg?v=orig1',
+  bedroom: '/rooms/06_bedroom_mobile.jpg?v=orig1',
 }
 
 // Per-room focal anchor (%) so ultra-tall phones or ultra-wide monitors NEVER clip interactive hotspots
@@ -46,6 +47,7 @@ export const roomFocalPoints = {
   build: { desktopX: 48, desktopY: 52, mobileX: 47, mobileY: 50 },
   pina: { desktopX: 46, desktopY: 50, mobileX: 22, mobileY: 50 },
   warroom: { desktopX: 50, desktopY: 48, mobileX: 47, mobileY: 50 },
+  bedroom: { desktopX: 35, desktopY: 52, mobileX: 0, mobileY: 52 },
 }
 
 export const studioContent = {
@@ -386,24 +388,30 @@ export const studioContent = {
         hotspots: [
           {
             id: 'bed-contact',
-            x: 10.9,
-            y: 71.5,
+            x: 7.8,
+            y: 71.8,
+            mobileX: 7.0,
+            mobileY: 62.6,
             label: 'Contacto',
             action: 'modal',
             modalType: 'contact',
           },
           {
             id: 'bed-winder',
-            x: 44.7,
-            y: 53.2,
+            x: 40.8,
+            y: 50.2,
+            mobileX: 39.0,
+            mobileY: 50.8,
             label: 'Winder',
             action: 'modal',
             modalType: 'who',
           },
           {
             id: 'bed-home',
-            x: 69,
-            y: 49,
+            x: 59.5,
+            y: 50.0,
+            mobileX: 62.5,
+            mobileY: 51.0,
             label: 'Home',
             action: 'navigate',
             targetRoom: 'residence',
@@ -1131,24 +1139,30 @@ export const studioContent = {
         hotspots: [
           {
             id: 'bed-contact',
-            x: 10.9,
-            y: 71.5,
+            x: 7.8,
+            y: 71.8,
+            mobileX: 7.0,
+            mobileY: 62.6,
             label: 'Contact',
             action: 'modal',
             modalType: 'contact',
           },
           {
             id: 'bed-winder',
-            x: 44.7,
-            y: 53.2,
+            x: 40.8,
+            y: 50.2,
+            mobileX: 39.0,
+            mobileY: 50.8,
             label: 'Winder',
             action: 'modal',
             modalType: 'who',
           },
           {
             id: 'bed-home',
-            x: 69,
-            y: 49,
+            x: 59.5,
+            y: 50.0,
+            mobileX: 62.5,
+            mobileY: 51.0,
             label: 'Home',
             action: 'navigate',
             targetRoom: 'residence',
