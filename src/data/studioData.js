@@ -24,7 +24,7 @@ export const roomImages = {
   lobby: '/rooms/01_lobby.jpg?v=orig1',
   ailab: '/rooms/02_ailab.jpg?v=orig1',
   build: '/rooms/03_build.jpg?v=orig1',
-  pina: '/rooms/04_pina.jpg?v=hq',
+  pina: '/rooms/04_pina.jpg?v=orig1',
   warroom: '/rooms/05_warroom.jpg?v=hq',
   bedroom: '/rooms/06_bedroom.png?v=hq',
 }
@@ -34,6 +34,7 @@ export const roomMobileImages = {
   lobby: '/rooms/01_lobby_mobile.jpg?v=orig1',
   ailab: '/rooms/02_ailab_mobile.jpg?v=orig1',
   build: '/rooms/03_build_mobile.jpg?v=orig1',
+  pina: '/rooms/04_pina_mobile.jpg?v=orig1',
 }
 
 // Per-room focal anchor (%) so ultra-tall phones or ultra-wide monitors NEVER clip interactive hotspots
@@ -42,6 +43,7 @@ export const roomFocalPoints = {
   lobby: { desktopX: 50, desktopY: 50, mobileX: 0, mobileY: 50 },
   ailab: { desktopX: 50, desktopY: 52, mobileX: 50, mobileY: 50 },
   build: { desktopX: 48, desktopY: 52, mobileX: 47, mobileY: 50 },
+  pina: { desktopX: 46, desktopY: 50, mobileX: 22, mobileY: 50 },
 }
 
 export const studioContent = {
@@ -290,24 +292,30 @@ export const studioContent = {
         hotspots: [
           {
             id: 'pina-branding',
-            x: 11,
+            x: 12.8,
             y: 44.5,
+            mobileX: 9.2,
+            mobileY: 50.8,
             label: 'Branding',
             action: 'modal',
             modalType: 'pina-agency',
           },
           {
             id: 'pina-web',
-            x: 28.8,
-            y: 56.5,
+            x: 26.2,
+            y: 51.0,
+            mobileX: 22.8,
+            mobileY: 54.2,
             label: 'Web',
             action: 'external',
             url: 'https://pinaagencia.com',
           },
           {
             id: 'pina-next-warroom',
-            x: 61.8,
-            y: 50,
+            x: 62.2,
+            y: 51.0,
+            mobileX: 64.5,
+            mobileY: 54.5,
             label: 'War Room',
             action: 'navigate',
             targetRoom: 'warroom',
@@ -1021,24 +1029,30 @@ export const studioContent = {
         hotspots: [
           {
             id: 'pina-branding',
-            x: 11,
+            x: 12.8,
             y: 44.5,
+            mobileX: 9.2,
+            mobileY: 50.8,
             label: 'Branding',
             action: 'modal',
             modalType: 'pina-agency',
           },
           {
             id: 'pina-web',
-            x: 28.8,
-            y: 56.5,
+            x: 26.2,
+            y: 51.0,
+            mobileX: 22.8,
+            mobileY: 54.2,
             label: 'Web',
             action: 'external',
             url: 'https://pinaagencia.com',
           },
           {
             id: 'pina-next-warroom',
-            x: 61.8,
-            y: 50,
+            x: 62.2,
+            y: 51.0,
+            mobileX: 64.5,
+            mobileY: 54.5,
             label: 'War Room',
             action: 'navigate',
             targetRoom: 'warroom',
