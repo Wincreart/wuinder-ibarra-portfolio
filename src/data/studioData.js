@@ -20,23 +20,23 @@ export const roomOrder = [
 ]
 
 export const roomImages = {
-  residence: '/rooms/00_residence.jpg?v=orig1',
-  lobby: '/rooms/01_lobby.jpg?v=orig1',
-  ailab: '/rooms/02_ailab.jpg?v=orig1',
-  build: '/rooms/03_build.jpg?v=orig1',
-  pina: '/rooms/04_pina.jpg?v=orig1',
-  warroom: '/rooms/05_warroom.jpg?v=orig1',
-  bedroom: '/rooms/06_bedroom.jpg?v=orig1',
+  residence: '/rooms/00_residence.webp?v=4k',
+  lobby: '/rooms/01_lobby.webp?v=4k',
+  ailab: '/rooms/02_ailab.webp?v=4k',
+  build: '/rooms/03_build.webp?v=4k',
+  pina: '/rooms/04_pina.webp?v=4k',
+  warroom: '/rooms/05_warroom.webp?v=4k',
+  bedroom: '/rooms/06_bedroom.webp?v=4k',
 }
 
 export const roomMobileImages = {
-  residence: '/rooms/00_residence_mobile.jpg?v=orig1',
-  lobby: '/rooms/01_lobby_mobile.jpg?v=orig1',
-  ailab: '/rooms/02_ailab_mobile.jpg?v=orig1',
-  build: '/rooms/03_build_mobile.jpg?v=orig1',
-  pina: '/rooms/04_pina_mobile.jpg?v=orig1',
-  warroom: '/rooms/05_warroom_mobile.jpg?v=orig1',
-  bedroom: '/rooms/06_bedroom_mobile.jpg?v=orig1',
+  residence: '/rooms/00_residence_mobile.webp?v=4k',
+  lobby: '/rooms/01_lobby_mobile.webp?v=4k',
+  ailab: '/rooms/02_ailab_mobile.webp?v=4k',
+  build: '/rooms/03_build_mobile.webp?v=4k',
+  pina: '/rooms/04_pina_mobile.webp?v=4k',
+  warroom: '/rooms/05_warroom_mobile.webp?v=4k',
+  bedroom: '/rooms/06_bedroom_mobile.webp?v=4k',
 }
 
 // Per-room focal anchor (%) so ultra-tall phones or ultra-wide monitors NEVER clip interactive hotspots
