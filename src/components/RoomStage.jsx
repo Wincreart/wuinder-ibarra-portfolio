@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { roomImages, roomOrder } from '../data/studioData'
 
 function HotspotMarker({ spot, onTrigger }) {
@@ -21,7 +21,7 @@ function HotspotMarker({ spot, onTrigger }) {
       <button
         type="button"
         onClick={() => onTrigger(spot)}
-        aria-label={`${spot.label} (${spot.tag})`}
+        aria-label={spot.label}
         className="relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[#d4f56a]"
       >
         {/* Expanding pulse ring */}
@@ -41,20 +41,11 @@ function HotspotMarker({ spot, onTrigger }) {
           </span>
         )}
 
-        {/* Floating architectural label pill */}
+        {/* Minimal word-only label: hidden at rest, revealed cleanly on hover / focus */}
         <span
-          className={`pointer-events-none absolute top-[calc(100%+6px)] ${labelPositionClass} flex items-center gap-2 whitespace-nowrap rounded-full border border-[#d4f56a]/35 bg-[#0c0e0b]/88 px-3.5 py-1.5 text-left shadow-[0_12px_32px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[#d4f56a] group-hover:bg-[#11140f]`}
+          className={`pointer-events-none absolute top-[calc(100%+6px)] ${labelPositionClass} whitespace-nowrap rounded-full border border-[#d4f56a]/45 bg-[#0b0d0a]/90 px-3.5 py-1.5 text-[12.5px] font-semibold tracking-tight text-[#f3f4ee] opacity-0 translate-y-1.5 scale-95 shadow-[0_10px_28px_rgba(0,0,0,0.65)] backdrop-blur-md transition-all duration-200 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100`}
         >
-          {spot.modalType === 'agent-sim' && (
-            <Sparkles className="h-3 w-3 shrink-0 text-[#d4f56a]" />
-          )}
-          <span className="font-mono-data hidden text-[10px] font-semibold tracking-wider text-[#d4f56a] uppercase sm:inline">
-            {spot.tag}
-          </span>
-          <span className="hidden h-3 w-px bg-white/15 sm:inline-block" />
-          <span className="text-[12.5px] font-semibold tracking-tight text-[#f3f4ee]">
-            {spot.label}
-          </span>
+          {spot.label}
         </span>
       </button>
     </div>
